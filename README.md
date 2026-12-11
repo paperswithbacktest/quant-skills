@@ -36,7 +36,7 @@ For a local checkout, start Claude Code with
 ### Codex CLI
 
 ```sh
-codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.2.0
+codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.2.1
 codex plugin add pwb-quant-skills@papers-with-backtest
 ```
 

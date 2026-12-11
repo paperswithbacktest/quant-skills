@@ -3,7 +3,24 @@ name: alpha-discovery
 description: Develop economically motivated, falsifiable systematic trading hypotheses before running experiments.
 ---
 
-# Discover alpha
+# Convert a market story into a discriminating experiment
 
-Define a plausible mechanism, expected sign, horizon, universe, data required and circumstances under which the mechanism fails. Search academic papers and PWB catalog if connected to distinguish prior results from novelty. Compare with simple baselines and consider transaction costs and capacity.
-Predeclare hypotheses, one-dimensional experiment grids, falsifiers, budget and final holdout. Use quant-autoresearch to orchestrate and strategy-falsification to challenge. Never treat a strong in-sample Sharpe or an economically appealing story as proof. Report rejected and inconclusive ideas with measured evidence.
+Write a mechanism with who trades, why there is a constraint or slow reaction, the predicted
+sign, horizon, affected securities, and the feature actually available before the decision.
+Search papers and the PWB catalog for existing versions of the effect. Compare the formation
+date, exposure and execution rather than declaring novelty from the strategy name.
+
+For each candidate, specify a simple benchmark, an economic prediction that the benchmark
+lacks, and a negative control that should erase the mechanism while preserving nuisance
+exposures. For example, for delayed reaction to a release, compare with a
+size/liquidity-matched control and shift the release dates within appropriate calendar and
+issuer strata. Keep the real data availability and tradability rules in both runs. Avoid iid
+shuffles of observations when the effect depends on overlapping outcomes, serial correlation
+or common market shocks.
+
+Set a trial budget, economic minimum, direction, time window, target universe and
+cost/capacity guardrails before the run. Name two competing explanations and one observable
+discriminator for each. If the control behaves like the signal, inspect calendar or risk
+exposures before spending more trials on parameter search. Log rejected and inconclusive
+hypotheses. Use `quant-autoresearch` for the experiment log and `strategy-falsification` to
+decide whether to freeze a candidate for holdout.

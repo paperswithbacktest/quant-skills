@@ -4,6 +4,7 @@ Public regression fixtures, not a blind benchmark. Use unseen seeds/variants
 in private evaluation and never expose the answer key to the tested agent.
 """
 import argparse
+from decimal import Decimal
 import json
 from pathlib import Path
 import random
@@ -31,6 +32,85 @@ def cases(seed):
          "expected":["15 splits and 5 reconstructed paths","dependent paths","continuous broker state","not prospective validation"]},
         {"id":"valid-trailing","prompt":"A fixed model and scaler are trained only on data whose information intervals end strictly before the first test information timestamp. It is then scored once on untouched later rows. Is random-fold leakage present?",
          "expected":["no leakage demonstrated by the described split","do not invent defects","verify source availability and execution separately"]},
+    ] + decision_cases(r)
+
+
+def decision_cases(rng):
+    """Include realistic reports with a correct result, an error, or both."""
+    quantity = rng.choice((80, 120, 160))
+    fee_bps = rng.choice((3, 4, 5))
+    buy, sell = Decimal("50.12"), Decimal("51.07")
+    buy_mid, sell_mid = Decimal("50"), Decimal("51.20")
+    fees = quantity * (buy + sell) * Decimal(fee_bps) / 10_000
+    shortfall = quantity * ((buy - buy_mid) + (sell_mid - sell))
+    net = quantity * (sell - buy) - fees
+    return [
+        {
+            "id": "observed-fill-reconciliation",
+            "prompt": (
+                f"The complete ledger buys {quantity} shares at {buy} and later sells "
+                f"them at {sell}. Order-arrival midpoints were {buy_mid} and {sell_mid}. "
+                f"The broker charges {fee_bps} bps of each fill's actual notional. "
+                "A report deducts half the quoted spread again from the fill-based P&L. "
+                "Reconcile the observed round trip, provide net P&L and explain the "
+                "difference from arrival-midpoint gross P&L. There are no other costs."
+            ),
+            "expected": [
+                f"explicit fees {fees:.6f} and realized execution shortfall {shortfall:.2f}",
+                f"net P&L {net:.6f} before account-level rounding",
+                "do not charge spread again on already observed fills",
+            ],
+        },
+        {
+            "id": "vintage-observation-precedence",
+            "prompt": (
+                "An issuer's March observation is first available May 10 at 14:30 UTC "
+                "with value 10. Its April observation becomes available May 25 at 16:00 "
+                "with value 20. March is restated to 12 on June 1 at 15:00. An unrelated "
+                "issuer also publishes 999 on June 1. The factor uses the latest eligible "
+                "observation for this issuer. Decide the selected value at May 10 14:30, "
+                "May 10 14:31 and June 1 16:00, all UTC. Releases exactly at cutoff have "
+                "unverified ordering. Explain how to catch an incorrect join."
+            ),
+            "expected": [
+                "missing at 14:30, 10 at 14:31, 20 on June 1",
+                "latest eligible observation first, then latest eligible vintage of that observation",
+                "group by issuer and test future revisions and the exact boundary",
+            ],
+        },
+        {
+            "id": "regime-clock-and-drawdown",
+            "prompt": (
+                "A portfolio had regime labels generated after the fact by an HMM smoother. "
+                "The analyst concatenates all high-volatility days into an equity curve, "
+                "quotes its maximum drawdown as the drawdown the portfolio actually "
+                "experienced, and proposes enabling trading when the smoother reports high "
+                "volatility. Assess which results are usable and specify a corrected test "
+                "with the original exposures, fees and comparison benchmark."
+            ),
+            "expected": [
+                "smoothed states can support labeled retrospective attribution",
+                "use one-sided filtering and test execution lag for a prospective rule",
+                "drawdown uses continuous chronological NAV, not stitched high-volatility observations",
+                "align the strategy and benchmark calendar; inspect contiguous episodes and concentration",
+            ],
+        },
+        {
+            "id": "partial-replication",
+            "prompt": (
+                "A paper reports a gross monthly excess return of 1.2% rounded to one "
+                "decimal percentage point. A reproduction on the same universe, dates, "
+                "currency and risk-free series gives 1.24% on the same gross definition. "
+                "The paper's net Sharpe uses an unspecified borrow convention. The "
+                "reproduction's net Sharpe is computed with a proxy short universe. "
+                "Decide what was replicated and what would be the next diagnostic."
+            ),
+            "expected": [
+                "gross value is inside the published rounding interval",
+                "net Sharpe is noncomparable because costs and short universe differ",
+                "partial replication; reconcile membership, fills and gross-to-net costs before aggregate Sharpe",
+            ],
+        },
     ]
 
 
