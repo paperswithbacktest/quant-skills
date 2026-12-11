@@ -16,3 +16,5 @@ draws = sequential_bootstrap(indicator, sample_length=len(uniqueness), seed=42)
 ```
 
 Verify installed functions. Each draw is with replacement; marginal uniqueness accounts for events already drawn. Use positional indices within the training fold. Record seed, matrix shape and concurrency. The dense implementation may be expensive for long histories; bound memory and compute before allocating it. Compare against conventional sampling in independent validation. No access to test labels, no claim of independent samples.
+
+Optional: `time_decay_factors(uniqueness, decay=.5)` computes piecewise-linear factors along cumulative training-event uniqueness, oldest first. Nonnegative decay sets the extrapolated factor at cumulative zero; negative decay suppresses an initial uniqueness fraction. Multiply by training weights and renormalize only as required. Check installed API. Never calculate these factors from future test events.

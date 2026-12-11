@@ -11,17 +11,17 @@ or documentation from the restrictive fork.
 
 | Area | PWB implementation/status | Remaining work |
 |---|---|---|
-| Standard activity bars, filters | Toolbox PR #139: tick/volume/notional bars and CUSUM; pending merge | Time bars, adaptive imbalance/run bars, streaming and calibration |
+| Standard activity bars, filters | Tick/volume/notional bars and CUSUM merged (Toolbox #139) | Time bars, adaptive imbalance/run bars, streaming and calibration |
 | Labeling | Triple barrier, meta-labels merged | Additional labeling conventions and event selection validation |
-| Sampling / sample weights | Sequential bootstrap, average uniqueness merged; PR #139 indicator and return attribution | Time decay, scalable sparse implementation, ensemble integration |
+| Sampling / sample weights | Sequential bootstrap, average uniqueness, event indicator and return attribution merged; time-decay factors proposed in #141 | Scalable sparse implementation, ensemble integration |
 | Features | Fixed-width fractional difference merged | Stationarity order selection, advanced features |
 | CV | Purged/CPCV and synthetic Tradewind integration merged | Nested tuning, prospective benchmarks |
 | Backtest statistics | PSR, DSR, PBO/CSCV merged | Effective trials sensitivity, track record, drawdown and additional corrections |
-| Bet sizing | PR #139 probability sizing; pending merge | Concurrent bets, dynamic sizing, calibration and reserve/mixture methods |
+| Bet sizing | Probability sizing merged (#139) | Concurrent bets, dynamic sizing, calibration and reserve/mixture methods |
 | Allocation | Long-only HRP merged | HERC, NCO, CLA, risk/covariance estimators |
-| Feature importance / ensemble | Planned | MDI/MDA/SFI with purged folds, orthogonal features, sequential bagging |
-| Structural breaks | Planned | Chow, CUSUM structural break tests, SADF; distinguish from event filter |
-| Microstructure / entropy | Planned | Tick rule, Roll, Corwin–Schultz, Kyle/Amihud, entropy and feature generators |
+| Feature importance / ensemble | MDI/MDA/SFI with purged folds proposed (#140) | Orthogonal features, sequential bagging, nested tuning |
+| Structural breaks | Fixed-break Chow and BSADF statistics proposed (#141) | Critical-value calibration, structural CUSUM, additional tests |
+| Microstructure / entropy | Tick rule, Roll, Amihud, discrete Shannon and conditional entropy proposed (#140) | Corwin–Schultz, Kyle, advanced entropy and feature generators |
 | Dependence / clustering | Planned | Information measures, distances, clustering diagnostics |
 | Online allocation | Inventory only | Explicit scope and independent evaluation of each portfolio algorithm |
 | Multi-product / datasets / utilities | Inventory only | Reuse existing PWB and Tradewind where appropriate, avoid duplicating generic infrastructure |
@@ -31,3 +31,5 @@ presence does not imply they should be ported or publicly redistributed.
 Prioritize scientific validation, time integrity and evidence of usefulness
 to research agents. Synthetic tests validate numerical and execution
 mechanics; they are not evidence of an economic edge or improved agents.
+
+External reference candidate: [nutdnuy/afml-book-skill](https://github.com/nutdnuy/afml-book-skill), chapter-by-chapter AFML skill. License not established; link only, no text copied. Consider for comparative evaluation only when rights permit.

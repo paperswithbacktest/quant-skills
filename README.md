@@ -13,7 +13,8 @@ agent skill collections.
 - Validation: backtest-audit, common-pitfalls, financial-ml-validation,
   overfitting-detection, strategy-falsification, regime-analysis.
 - Financial ML and allocation: event-labeling, fractional-differentiation,
-  sequential-bootstrap, portfolio-construction, activity-bars, probability-bet-sizing.
+  sequential-bootstrap, portfolio-construction, activity-bars, probability-bet-sizing,
+  feature-importance, market-microstructure, entropy-features, structural-breaks.
 - Iteration: strategy-improvement, transaction-cost-modeling, quant-autoresearch.
 
 Each directory in skills/ is an Agent Skill. Consult your client's current

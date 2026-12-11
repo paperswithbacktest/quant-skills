@@ -10,7 +10,9 @@ notes in the private evaluation environment.
   replication fidelity, ML/label timing), plus synthetic known-leakage and
   execution-error tasks. Freeze task IDs, inputs, rubric and holdout first.
 - Conditions: no skills; tradermonty Claude Trading Skills; ML4T; current PWB
-  guides; PWB Quant Skills. Pin exact source commits and review licenses.
+  guides; PWB Quant Skills. Also evaluate a book-specific condition such as
+  [afml-book-skill](https://github.com/nutdnuy/afml-book-skill) if rights permit.
+  Pin exact source commits and review licenses.
 - Use the same model version, harness, data access, compute/token budget and
   starting files per paired comparison. Run repeated, independently seeded
   trials where supported. Randomize condition order; do not expose references
