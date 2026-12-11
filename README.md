@@ -46,6 +46,11 @@ repository marketplace is defined in `.agents/plugins/marketplace.json`.
 This installation path uses the GitHub marketplace; the universal public
 directory has a separate submission and review process.
 
+### Codex minimal profile
+
+For a short local profile focused on execution and research API receipts, see
+the [experimental Codex profile](profiles/codex-minimal/README.md).
+
 ### Use the skills over MCP
 
 The bundled MCP server connects to `https://paperswithbacktest.com/api/mcp`.
@@ -61,14 +66,13 @@ require one.
 The instructions run in the agent client. Python examples need a separate
 environment with [PWB Toolbox](https://github.com/paperswithbacktest/pwb-toolbox)
 (import `pwb`) and [Tradewind](https://github.com/paperswithbacktest/tradewind).
-The published `paperswithbacktest==0.2.8` wheel predates the `pwb.research_*`
-modules. For the numerical examples in this release, create a fresh
-environment and install the reviewed source snapshot:
+The published `paperswithbacktest==0.2.9` wheel includes the
+`pwb.research_*` APIs used in the numerical examples. Use a fresh environment:
 
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install \
-  "paperswithbacktest @ git+https://github.com/paperswithbacktest/pwb-toolbox.git@b3a193c91afa66c6f105ba2e7e51c2b87e272719" \
+  "paperswithbacktest==0.2.9" \
   "tradewind==0.0.9" "pandas==2.3.3" "numpy==2.2.6"
 ```
 
@@ -101,7 +105,7 @@ See [the AFML / mlfinlab functional coverage map](https://github.com/paperswithb
 
 ## Evaluation
 
-The private evaluation protocol uses a frozen, stratified 39-paper cohort and a reproducible campaign runner, with eight public synthetic audit/control cases. The campaign runner requires an isolated, credentialed agent adapter and independent grading; its mock-adapter tests are not comparative agent results.
+The private evaluation protocol uses a frozen, stratified 39-paper cohort and a reproducible campaign runner, with 12 public synthetic audit/control cases. The campaign runner requires an isolated, credentialed agent adapter and independent grading; its mock-adapter tests are not comparative agent results.
 
 
-See [the benchmark protocol](https://github.com/paperswithbacktest/quant-skills/blob/main/benchmarks/README.md). No comparative agent benchmark has been run yet.
+See the [benchmark protocol](benchmarks/README.md) and the [experimental paired pilot](docs/codex-minimal-pilot.md).
