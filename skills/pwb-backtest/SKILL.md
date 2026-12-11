@@ -9,7 +9,7 @@ description: Use when asked to backtest a trading idea, strategy or academic pap
 
 ```sh
 python -m venv .venv && .venv/bin/pip install "paperswithbacktest==0.2.9" "tradewind==0.0.9"
-.venv/bin/python -m pwb.docs backtesting   # the harness manual for this version
+.venv/bin/python -m pwb.docs backtesting   # the harness manual
 ```
 
 Data needs `PWB_API_KEY` in the environment (MCP `issue_data_key` issues a
@@ -23,16 +23,20 @@ pins of its published figures, read MCP `get_backtest_guide` first.
    `pwb_bt.BaseStrategy` and call `super().next()` first in `next()`, even on
    days without orders: it records the NAV of every bar.
 2. **Universe point in time.** For US stocks pass `symbols=["sp500"]` or
-   `["liquid1000"]`, never today's members as a list; screen with
-   `self.is_member(d) and self.is_tradable(d)`. Delisted names stay in;
-   `pit_exit` (`"hold"` or `"liquidate"`) says how a leaver is closed.
+   `["liquid1000"]` (the 500 or 1,000 most liquid US stocks each day,
+   not an index: say so if the paper used one), never today's members as a
+   list; screen with `self.is_member(d) and self.is_tradable(d)`. Delisted
+   names stay in; `pit_exit` (`"hold"` or `"liquidate"`) closes leavers. A
+   feed is flat while its name is outside: a lookback reaching before it
+   joined reads that flat price.
 3. **Information point in time.** Use a datum from its publication date, not
    its period end (fundamentals by filing or reported date). Read only `[0]`
    and negative indices. Filter on a price level with `nominal=True` and
    `d.nominal[0]`; `d.close` is back-adjusted.
 4. **Execution.** A market order sent in `next()` fills at the next open.
-   For a rule decided near the close, pass `decision_time="15:50"`; never
-   `set_coc(True)`. One `order_target_*` per name and bar, reductions first.
+   For a rule decided near the close, pass `decision_time="15:50"` (US
+   stocks and ETFs, bars before 2010 dropped); never `set_coc(True)`. One
+   `order_target_*` per name and bar, reductions first.
 5. **Costs.** Each fill pays the name's measured half-spread for that year.
    Do not pass `broker_kwargs={"commission": ...}` on a real run: it replaces
    the measured schemes. A strategy's own `setcommission` is only a floor.
@@ -48,9 +52,9 @@ pins of its published figures, read MCP `get_backtest_guide` first.
    `lookahead`, `universe`, `execution` and `costs` must not `fail`; quote
    every `warn` and its summary.
 9. **Receipts.** Every figure you report comes from the script run alone
-   (`python strategy.py`), not from a notebook state or an estimate. Record
+   (`python strategy.py`), not a notebook or an estimate. Record
    `pwb.__version__`, `tradewind.__version__`, start date, symbols and the
-   date of the run.
+   run date.
 
 ## Template
 
@@ -76,8 +80,7 @@ strategy = pwb_bt.run_strategy(None, {}, Strategy, {}, ["sp500"], "2005-01-01",
 print(strategy.run_report["checks"], strategy.run_report["borrow"])
 ```
 
-Full, tested version (monthly 12-1 momentum, report with a `publishable`
-flag): [`examples/backtest_same_book.py`](https://github.com/paperswithbacktest/quant-skills/blob/main/examples/backtest_same_book.py).
+Tested version (12-1 momentum, `publishable` flag): [`examples/backtest_same_book.py`](https://github.com/paperswithbacktest/quant-skills/blob/main/examples/backtest_same_book.py).
 
 ## Report
 

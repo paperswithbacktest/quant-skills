@@ -47,15 +47,19 @@ class Momentum(SameBookStrategy):
     def __init__(self):
         super().__init__()
         self.month = None
+        self.tenure = {}  # consecutive bars as a member of the universe
 
     def rebalance(self):
+        for d in self.datas:  # every bar: a feed is flat while its name is outside
+            self.tenure[d._name] = self.tenure.get(d._name, 0) + 1 if self.is_member(d) else 0
         today = self.datas[0].datetime.date(0)
         if today.month == self.month:
             return
         self.month = today.month
         scores = {}
         for d in self.datas:
-            if len(d) > self.p.lookback and self.is_member(d) and self.is_tradable(d):
+            # The whole lookback inside membership, so it never reads the flat line.
+            if self.tenure[d._name] > self.p.lookback and self.is_tradable(d):
                 scores[d._name] = d.close[-self.p.skip] / d.close[-self.p.lookback] - 1
         winners = set(sorted(scores, key=scores.get, reverse=True)[: self.p.top])
         weight = self.p.gross / max(len(winners), 1)

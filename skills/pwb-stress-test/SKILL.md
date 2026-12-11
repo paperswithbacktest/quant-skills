@@ -16,8 +16,9 @@ before judging the idea: a broken run is not evidence either way.
   `python -m pwb.backtesting.lookahead strategy.py`, but read the code too: its
   pattern catches `data.close[1]` and `self.datas[0].close[1]`, not a loop
   variable such as `d.close[1]`.
-- **Universe.** A fixed list of today's stocks replayed over years, an
-  `"sp500"` list of current members, delisted names dropped, ticker reuse
+- **Universe.** A fixed list of today's stocks (today's index members)
+  replayed over years, delisted names dropped, a lookback reaching back
+  before a name joined `"sp500"`/`"liquid1000"` (a flat feed), ticker reuse
   (one symbol, several companies) or splits creating jumps.
 - **Costs.** Fees forgotten, a flat `broker_kwargs` commission replacing
   measured spreads, a spread charged once per round trip, shorts with
