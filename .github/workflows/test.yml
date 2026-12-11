@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ['v*']
 permissions:
   contents: read
 jobs:
@@ -17,8 +18,32 @@ jobs:
       - run: |
           python scripts/build_bundle.py --output dist/skills.json
           python scripts/build_plugin.py --output dist/pwb-quant-skills.zip
+          (cd dist && sha256sum skills.json pwb-quant-skills.zip > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: pwb-quant-skills
           path: dist/
           if-no-files-found: error
+  release:
+    if: github.ref_type == 'tag'
+    needs: structure
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: pwb-quant-skills
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version plugin.json)
+          test "$GITHUB_REF_NAME" = "v$version"
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "PWB Quant Skills $version" \
+            dist/skills.json dist/pwb-quant-skills.zip dist/SHA256SUMS
