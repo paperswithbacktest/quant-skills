@@ -1,0 +1,42 @@
+# Changelog
+
+## 0.3.0
+
+Four skills, one per use case, each built on the PWB catalog, point-in-time
+data, Tradewind and pwb-toolbox.
+
+### Added
+
+- `pwb-find-ideas`: catalog-first idea search over the PWB MCP and a
+  falsifiable hypothesis card.
+- `pwb-backtest`: the `paperswithbacktest` 0.2.9 / Tradewind 0.0.9 harness
+  contract (point-in-time universe, measured costs, next-open fills,
+  explicit borrow and margin account, gross and net from one book).
+- `pwb-stress-test`: defect list and tests (subperiods, cost multiples,
+  delay, placebo, deflated Sharpe, PBO) ending in a verdict.
+- `pwb-improve`: reference-first, paired comparison of variants with a
+  trial count and a sealed holdout.
+- `examples/` with one tested example per skill; tests that resolve every
+  API a skill cites against the pinned packages and the MCP tool list.
+- `docs/mcp-server-instructions.md`: proposed getting-started text for the
+  MCP server.
+
+### Removed
+
+The 28 skills of 0.2.x. Their numerical methods remain functions of
+pwb-toolbox (`pwb.research_*` modules); the four skills point to them where
+they are needed. Removed: activity-bars, afml-research-workflow,
+alpha-discovery, backtest-audit, common-pitfalls, entropy-features,
+event-labeling, feature-dependence, feature-importance,
+financial-ml-validation, fractional-differentiation, market-data-selection,
+market-microstructure, nested-model-selection, overfitting-detection,
+paper-to-strategy, portfolio-construction, probability-bet-sizing,
+pwb-getting-started, quant-autoresearch, regime-analysis,
+sequential-bootstrap, sequential-ensemble, strategy-falsification,
+strategy-improvement, strategy-replication, structural-breaks,
+transaction-cost-modeling. Also removed: the AFML coverage map, source audit,
+quality review and launch notes that described them.
+
+## 0.2.1 and earlier
+
+See the GitHub releases.

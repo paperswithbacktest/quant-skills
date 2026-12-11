@@ -1,107 +1,64 @@
 # PWB Quant Skills
 
-Apache-2.0 agent skills for rigorous quantitative research and systematic
-trading, maintained by [Papers With Backtest](https://paperswithbacktest.com).
-Early development: these skills are research aids, not investment advice or
-live-trading instructions. They have not yet been benchmarked against other
-agent skill collections.
+Four agent skills for systematic trading research, by
+[Papers With Backtest](https://paperswithbacktest.com). Each one leans on
+what PWB has: a catalog of academic papers backtested on one harness, with
+in-sample, out-of-sample and replication verdicts; point-in-time data;
+[Tradewind](https://github.com/paperswithbacktest/tradewind); and
+[pwb-toolbox](https://github.com/paperswithbacktest/pwb-toolbox) (`pip install paperswithbacktest`, import `pwb`).
 
-## Skills
+| Skill | Use it to |
+| --- | --- |
+| [`pwb-find-ideas`](skills/pwb-find-ideas/SKILL.md) | Search the catalog for what held up after costs and publication, what failed and what was already tried, then write one falsifiable hypothesis. |
+| [`pwb-backtest`](skills/pwb-backtest/SKILL.md) | Backtest an idea or a paper on PWB data: point-in-time universe and data, measured per-name costs, next-open fills, gross and net from one book, no margin refusal. |
+| [`pwb-stress-test`](skills/pwb-stress-test/SKILL.md) | Find look-ahead, survivorship, cost, margin and selection defects, then test subperiods, costs ×2-3, delay, placebo, deflated Sharpe and PBO. |
+| [`pwb-improve`](skills/pwb-improve/SKILL.md) | Improve a strategy against its current version: every variant counted, paired comparison, sealed holdout, keep the reference when the gain is not distinguishable. |
 
-Start with `afml-research-workflow` for a decision-driven financial ML research plan; load individual methods on demand.
-
-- Getting started: pwb-getting-started, market-data-selection.
-- Academic research: alpha-discovery, paper-to-strategy, strategy-replication.
-- Validation: backtest-audit, common-pitfalls, financial-ml-validation,
-  overfitting-detection, strategy-falsification, regime-analysis.
-- Financial ML and allocation: event-labeling, fractional-differentiation,
-  sequential-bootstrap, portfolio-construction, activity-bars, probability-bet-sizing,
-  feature-importance, market-microstructure, entropy-features, structural-breaks,
-  nested-model-selection, sequential-ensemble, feature-dependence.
-- Iteration: strategy-improvement, transaction-cost-modeling, quant-autoresearch.
+Each skill has a short, tested example in [`examples/`](examples/). Research
+aids, not investment advice.
 
 ## Install
 
-### Claude Code
-
-In Claude Code 2.1.275 or later:
+**Claude Code**
 
 ```text
-/plugin install pwb-quant-skills --marketplace paperswithbacktest/quant-skills
+/plugin marketplace add paperswithbacktest/quant-skills
+/plugin install pwb-quant-skills@papers-with-backtest
 ```
 
-For a local checkout, start Claude Code with
-`claude --plugin-dir /absolute/path/to/quant-skills`.
+From a checkout: `claude --plugin-dir /absolute/path/to/quant-skills`.
 
-### Codex CLI
+**Codex CLI**
 
 ```sh
-codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.2.1
+codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.3.0
 codex plugin add pwb-quant-skills@papers-with-backtest
 ```
 
-For Codex in the ChatGPT desktop app, open a checkout of this repository and
-select the **Papers With Backtest** source in the Plugins Directory. The
-repository marketplace is defined in `.agents/plugins/marketplace.json`.
-This installation path uses the GitHub marketplace; the universal public
-directory has a separate submission and review process.
+**Over MCP.** The plugin connects the PWB MCP server,
+`https://paperswithbacktest.com/api/mcp` (sign in with a PWB account; catalog
+search is free). The MCP is to serve the same skills through `list_skills`
+and `get_skill`, from the same release tag.
 
-### Use the skills over MCP
-
-The bundled MCP server connects to `https://paperswithbacktest.com/api/mcp`.
-The clients discover OAuth through the server's published MCP metadata.
-Sign in with your PWB account to call connected tools. `list_skills`
-discovers the available public documents and `get_skill` reads one by name.
-For offline research, use the installed skill instructions with local data
-and Python. An account is only needed for connected PWB tools and data that
-require one.
-
-## Python compatibility
-
-The instructions run in the agent client. Python examples need a separate
-environment with [PWB Toolbox](https://github.com/paperswithbacktest/pwb-toolbox)
-(import `pwb`) and [Tradewind](https://github.com/paperswithbacktest/tradewind).
-The published `paperswithbacktest==0.2.8` wheel predates the `pwb.research_*`
-modules. For the numerical examples in this release, create a fresh
-environment and install the reviewed source snapshot:
+**Python.** The examples run with:
 
 ```sh
 python -m venv .venv
-.venv/bin/python -m pip install \
-  "paperswithbacktest @ git+https://github.com/paperswithbacktest/pwb-toolbox.git@b3a193c91afa66c6f105ba2e7e51c2b87e272719" \
-  "tradewind==0.0.9" "pandas==2.3.3" "numpy==2.2.6"
+.venv/bin/pip install "paperswithbacktest==0.2.9" "tradewind==0.0.9"
 ```
 
-Keep catalog replication environments on their original pins. See the
-[offline Tradewind smoke test](https://github.com/paperswithbacktest/pwb-toolbox/blob/b3a193c91afa66c6f105ba2e7e51c2b87e272719/docs/research-workflow.md)
-and [method coverage](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/afml-coverage.md).
+Loading PWB data needs `PWB_API_KEY` (the MCP tool `issue_data_key` issues
+one). The tests run offline on synthetic data.
 
-## Build and distribute
-
-The canonical content lives in `skills/`. Releases from this repository
-distribute the same instructions as a JSON bundle and a portable plugin ZIP.
+## Develop
 
 ```sh
-python -m unittest discover -s tests -v
+QS_REQUIRE_PWB=1 python -m unittest discover -s tests -v
 python scripts/build_bundle.py --output dist/skills.json
 python scripts/build_plugin.py --output dist/pwb-quant-skills.zip
 ```
 
-## Contributing
-
-Respect Apache-2.0 and third-party licenses. Do not include proprietary strategies,
-restricted data, credentials or unpublished research. Add scientific references,
-testable examples and explicit assumptions. See [architecture](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/architecture.md).
-
-## Method coverage
-
-See [source selection and adaptation audit](docs/source-audit.md) for workflow provenance.
-
-See [the AFML / mlfinlab functional coverage map](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/afml-coverage.md). Algorithms are independently implemented from scientific definitions; no source code from the restrictive fork is redistributed.
-
-## Evaluation
-
-The private evaluation protocol uses a frozen, stratified 39-paper cohort and a reproducible campaign runner, with eight public synthetic audit/control cases. The campaign runner requires an isolated, credentialed agent adapter and independent grading; its mock-adapter tests are not comparative agent results.
-
-
-See [the benchmark protocol](https://github.com/paperswithbacktest/quant-skills/blob/main/benchmarks/README.md). No comparative agent benchmark has been run yet.
+`skills/` is the only source: the bundle, the plugin ZIP and the MCP all
+serve it. Tests check every API a skill cites against the pinned packages
+and the MCP tool list. Do not add proprietary strategies, restricted data,
+credentials or unpublished research. Apache-2.0.

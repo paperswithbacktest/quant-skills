@@ -9,8 +9,8 @@ class BundleTest(unittest.TestCase):
         self.assertEqual(bundle, build_bundle())
         names = [entry["name"] for entry in bundle["skills"]]
         self.assertEqual(names, sorted(set(names)))
-        self.assertIn("financial-ml-validation", names)
-        self.assertIn("event-labeling", names)
+        self.assertEqual(names, ["pwb-backtest", "pwb-find-ideas", "pwb-improve",
+                                 "pwb-stress-test"])
         for entry in bundle["skills"]:
             self.assertEqual(entry["sha256"],
                              hashlib.sha256(entry["content"].encode()).hexdigest())
