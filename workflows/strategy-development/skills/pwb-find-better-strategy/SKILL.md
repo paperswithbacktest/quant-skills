@@ -11,4 +11,8 @@ Turn the request into one testable investment decision. Record the incumbent, a 
 4. **Select on development only.** Compare net excess return, Sharpe, maximum drawdown, Calmar, turnover and cost stress. Use `pwb-research-receipts` when ranking several candidates and eligible sample length supports it. Keep the candidate matrix and disclose any diagnostic that is unavailable. Freeze one finalist and the comparator before opening the chronological test.
 5. **Decide.** Replay once on the held-out period. Cite the run IDs and compare against criteria individually. Report the mechanism that held or failed. Choose keep for paper, revise on fresh data, or stop. Development-only evidence can justify a finalist for validation. A held-out failure stays in the record. Use `pwb-paper-proposal` only after a passing research review and a request for a simulated proposal.
 
+Before starting, check how many tool turns remain before the candidate must be frozen. Reserve a development comparison after the smoke. If the runner can stop a batch on a failed smoke, queue the smoke and dependent comparison together. Otherwise ask for a further tool turn or reduce the number of candidates. When evidence ends at the smoke, mark the research incomplete and name the comparison needed to resume.
+
+When the finalist clears the incumbent but trails a simple allocation, report which improvement justifies the added complexity.
+
 For every conclusion, cite the PWB dataset revision, strategy or configuration SHA, actual checked run, and cost assumptions. Keep the beginner MCP state ledger optional when the user requests checkpoints or resumability.
