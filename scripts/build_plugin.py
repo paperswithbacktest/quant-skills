@@ -6,7 +6,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ("plugin.json", "mcp.json", ".mcp.json",
              ".claude-plugin/plugin.json", ".codex-plugin/plugin.json",
-             "README.md", "LICENSE")
+             ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json",
+             "assets/icon.png", "README.md", "LICENSE")
 
 
 def build_plugin(output, root=ROOT):

@@ -14,3 +14,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - run: |
+          python scripts/build_bundle.py --output dist/skills.json
+          python scripts/build_plugin.py --output dist/pwb-quant-skills.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pwb-quant-skills
+          path: dist/
+          if-no-files-found: error

@@ -17,57 +17,82 @@ agent skill collections.
   feature-importance, market-microstructure, entropy-features, structural-breaks.
 - Iteration: strategy-improvement, transaction-cost-modeling, quant-autoresearch.
 
-Each directory in skills/ is an Agent Skill. Consult your client's current
-instructions for installing local skills; the repository uses the SKILL.md
-format. Numerical APIs are in [PWB Toolbox](https://github.com/paperswithbacktest/pwb-toolbox),
-execution in [Tradewind](https://github.com/paperswithbacktest/tradewind).
-Check installed versions: new APIs may be present on main before a PyPI release.
-Do not silently change a pinned backtest environment.
+## Install
 
-## Distribution
+### Claude Code
 
-The canonical content lives in skills/. To generate a deterministic bundle
-for an integration pinned to a reviewed commit:
+In Claude Code 2.1.275 or later:
 
-```sh
-python scripts/build_bundle.py --output dist/skills.json
-python -m unittest discover -s tests -v
+```text
+/plugin install pwb-quant-skills --marketplace paperswithbacktest/quant-skills
 ```
 
-## Native plugin package
+For a local checkout, start Claude Code with
+`claude --plugin-dir /absolute/path/to/quant-skills`.
 
-The root portable Agent Plugins manifest and compatibility manifests package
-the same skills and the existing remote PWB MCP endpoint. No credentials
-are included; authenticate with your PWB account and respect its rights.
+### Codex CLI
 
 ```sh
+codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.1.0
+codex plugin add pwb-quant-skills@papers-with-backtest
+```
+
+For Codex in the ChatGPT desktop app, open a checkout of this repository and
+select the **Papers With Backtest** source in the Plugins Directory. The
+repository marketplace is defined in `.agents/plugins/marketplace.json`.
+This installation path uses the GitHub marketplace; the universal public
+directory has a separate submission and review process.
+
+### Use the skills over MCP
+
+The bundled MCP server connects to `https://paperswithbacktest.com/api/mcp`.
+Sign in with your PWB account to call connected tools. `list_skills`
+discovers the available public documents and `get_skill` reads one by name.
+For offline research, use the installed skill instructions with local data
+and Python. An account is only needed for connected PWB tools and data that
+require one.
+
+## Python compatibility
+
+The instructions run in the agent client. Python examples need a separate
+environment with [PWB Toolbox](https://github.com/paperswithbacktest/pwb-toolbox)
+(import `pwb`) and [Tradewind](https://github.com/paperswithbacktest/tradewind).
+The published `paperswithbacktest==0.2.8` wheel predates the `pwb.research_*`
+modules. For the numerical examples in this release, create a fresh
+environment and install the reviewed source snapshot:
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install \
+  "paperswithbacktest @ git+https://github.com/paperswithbacktest/pwb-toolbox.git@3333725e3f9293087460b534303c834f0be65b60" \
+  "tradewind==0.0.9" "pandas==2.3.3" "numpy==2.2.6"
+```
+
+Keep catalog replication environments on their original pins. See the
+[offline Tradewind smoke test](https://github.com/paperswithbacktest/pwb-toolbox/blob/3333725e3f9293087460b534303c834f0be65b60/docs/research-workflow.md)
+and [method coverage](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/afml-coverage.md).
+
+## Build and distribute
+
+The canonical content lives in `skills/`. Releases from this repository
+distribute the same instructions as a JSON bundle and a portable plugin ZIP.
+
+```sh
+python -m unittest discover -s tests -v
+python scripts/build_bundle.py --output dist/skills.json
 python scripts/build_plugin.py --output dist/pwb-quant-skills.zip
 ```
-
-For local Claude Code testing, clone this repository and run
-`claude --plugin-dir /absolute/path/to/quant-skills`. Validate with
-`claude plugin validate /absolute/path/to/quant-skills`.
-For OpenAI-compatible clients, use the portable package or the Codex
-compatibility manifest following the client's installation instructions.
-See [Claude plugin docs](https://code.claude.com/docs/en/plugins) and
-[OpenAI packaging docs](https://developers.openai.com/plugins/build/plugins).
-The manifests and archive are tested structurally; client installation,
-OAuth end-to-end testing and public marketplace approval remain separate.
-The OpenAI public directory requires a plugin submission and review.
-
-Use the official PWB MCP to discover current datasets, strategy catalog and
-account capabilities. Keep experiments local by default. Never bypass data rights.
 
 ## Contributing
 
 Respect Apache-2.0 and third-party licenses. Do not include proprietary strategies,
 restricted data, credentials or unpublished research. Add scientific references,
-testable examples and explicit assumptions. See [architecture](docs/architecture.md).
+testable examples and explicit assumptions. See [architecture](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/architecture.md).
 
 ## Method coverage
 
-See [the AFML / mlfinlab functional coverage map](docs/afml-coverage.md). Algorithms are independently implemented from scientific definitions; no source code from the restrictive fork is redistributed.
+See [the AFML / mlfinlab functional coverage map](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/afml-coverage.md). Algorithms are independently implemented from scientific definitions; no source code from the restrictive fork is redistributed.
 
 ## Evaluation
 
-See [the benchmark protocol](benchmarks/README.md). No comparative agent benchmark has been run yet.
+See [the benchmark protocol](https://github.com/paperswithbacktest/quant-skills/blob/main/benchmarks/README.md). No comparative agent benchmark has been run yet.

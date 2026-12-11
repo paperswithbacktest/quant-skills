@@ -1,0 +1,13 @@
+{
+  "name": "papers-with-backtest",
+  "owner": {
+    "name": "Papers With Backtest"
+  },
+  "plugins": [
+    {
+      "name": "pwb-quant-skills",
+      "source": "./"
+    }
+  ],
+  "description": "Quantitative research plugins from Papers With Backtest."
+}
