@@ -60,3 +60,22 @@ The extension reused the same test period and is exploratory. The small
 sample does not establish a general performance gain. The experimental guide
 now asks the agent to reserve a development comparison before freezing and
 to flag research as incomplete if the available evidence ends at the smoke.
+
+## Conditional smoke followed by comparison
+
+Three calibration cases and six validation cases compared three profiles:
+tools alone, technical guides, and technical guides plus the business
+workflow. On validation, all four development comparisons completed in
+each profile using the same conditional batch. Each profile froze three
+finalists and declined to promote a duration signal on development evidence.
+The portfolios passed the predeclared incumbent-relative gate in 3/3,
+3/3 and 2/3 final tests respectively. The workflow's credit signal failed
+the Calmar criterion. The two other validation tasks used synthetic audit
+receipts: all profiles identified the future membership snapshot and the
+missing short borrow debit.
+
+Strict verdict scoring was 3/6, 3/6 and 4/6. The difference came from two
+responses citing both valid holdout and development receipts on one case.
+All profiles called the future membership problem look-ahead; the strict
+key required the survivorship label. This sample supports retaining the
+common conditional batch. The business workflow remains optional.
