@@ -12,7 +12,9 @@ before judging the idea: a broken run is not evidence either way.
 
 - **Look-ahead.** Positive indices (`d.close[1]`), `shift(-n)`, signals on the
   close filled at that close, fundamentals joined on period end instead of
-  filing date, a full-sample normalisation or fit. Run
+  filing date, a full-sample normalisation or fit, `decision_time` with
+  self-loaded daily data (`load_dataset`/`get_pricing` keep the day's close;
+  the `execution` check sees only the strategy's class). Run
   `python -m pwb.backtesting.lookahead strategy.py`, but read the code too: its
   pattern catches `data.close[1]` and `self.datas[0].close[1]`, not a loop
   variable such as `d.close[1]`.
