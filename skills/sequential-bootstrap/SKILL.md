@@ -1,0 +1,16 @@
+---
+name: sequential-bootstrap
+description: Measure overlapping-label uniqueness and resample training events with a sequential bootstrap.
+---
+
+# Sequential bootstrap
+
+Reference: López de Prado, AFML chapter 4. Build a binary bar-by-event indicator matrix from training-fold events only, using the actual event information intervals and observed bar calendar. Every event must cover at least one bar.
+
+```python
+from pwb.research_sampling import average_uniqueness, sequential_bootstrap
+uniqueness = average_uniqueness(indicator)
+draws = sequential_bootstrap(indicator, sample_length=len(uniqueness), seed=42)
+```
+
+Verify installed functions. Each draw is with replacement; marginal uniqueness accounts for events already drawn. Use positional indices within the training fold. Record seed, matrix shape and concurrency. The dense implementation may be expensive for long histories; bound memory and compute before allocating it. Compare against conventional sampling in independent validation. No access to test labels, no claim of independent samples.
