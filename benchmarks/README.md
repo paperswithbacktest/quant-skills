@@ -12,7 +12,7 @@ notes in the private evaluation environment.
 - Conditions: no skills; tradermonty Claude Trading Skills; ML4T; current PWB
   guides; PWB Quant Skills. Also evaluate a book-specific condition such as
   [afml-book-skill](https://github.com/nutdnuy/afml-book-skill) if rights permit.
-  Pin exact source commits and review licenses.
+  Use the [source audit](../docs/source-audit.md) to pin revisions and check licenses.
 - Use the same model version, harness, data access, compute/token budget and
   starting files per paired comparison. Run repeated, independently seeded
   trials where supported. Randomize condition order; do not expose references
@@ -37,6 +37,20 @@ critical-failure rate, paired differences and time/token budgets. Do not
 infer statistical significance from repeated correlated runs or report
 missing runs as successes.
 
-The score script validates complete paired records and reports descriptive
-differences. It does not launch agents, fetch papers or grade outputs.
+Freeze a private plan before running any agents. For example:
+
+```json
+{"models":["pinned-model-id"],"tasks":["synthetic-01","synthetic-02"],"conditions":["baseline","pwb-quant-skills"],"repeats":2}
+```
+
+```sh
+python benchmarks/score.py results.jsonl --plan plan.json \
+  --conditions baseline pwb-quant-skills
+```
+
+The plan detects missing entire pairs, including a task absent in every
+condition. The report includes full-pass rates (all rubric scores equal 2
+and no critical failure), mean rubric scores before the critical-failure
+override, and paired score differences. The script does not launch agents,
+fetch papers or grade outputs.
 No comparative benchmark has been run in this repository yet.

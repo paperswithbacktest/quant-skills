@@ -8,7 +8,7 @@ description: Choose leakage-aware validation and multiple-testing diagnostics fo
 References: López de Prado, Advances in Financial Machine Learning (Wiley, 2018), chapters 7, 11, 12 and 14; Bailey et al., The Probability of Backtest Overfitting (2017); Bailey and López de Prado, The Deflated Sharpe Ratio (2014).
 
 1. Define feature availability and label intervals. Reserve an untouched chronological holdout before research. Fit preprocessing separately in each fold.
-2. Check the installed version and imports below. These APIs were added to the Toolbox source; do not assume the website's pinned version or the installed PyPI release contains them. Do not silently upgrade a reproducibility-pinned environment. If missing, report that diagnostic unavailable; with consent use an isolated environment pinned to a reviewed commit or release. Consult get_backtest_guide when MCP is connected.
+2. Check the installed version and imports below. For research APIs missing from the installed package, use a separate environment pinned to a Toolbox release or reviewed source commit that contains them. Keep catalog replication on its original package pins. Consult `get_backtest_guide` when MCP is connected.
 3. For purged CV or CPCV use the actual closed information intervals (start, end). Refit once per split. Assemble predictions per path, then backtest continuous positions with Tradewind; never concatenate restarted NAVs. CPCV is not forward-only.
 
 ```python
@@ -21,7 +21,33 @@ paths = cv.path_assignment()
 # Reconstruct with cv.group_indices(group).
 ```
 
-4. Build a complete aligned matrix of candidate net excess returns. Report missing/failed runs separately, never silently omit them. CSCV cannot compute Sharpe on constant or missing series; report that limitation. Choose even n_blocks with equal sized blocks.
+4. If tuning hyperparameters, search within each outer training set. Set aside the final holdout and remove research labels that extend into it before building the outer splitter. Freeze the scoring rule, search grid, split design and fit budget first. This example assumes NumPy arrays `X` and `y`, binary labels 0 and 1, and aligned datetime sequences `starts` and `ends`. Each inner training fold needs both classes and enough rows for the largest neighborhood.
+
+```python
+import numpy as np
+from sklearn.model_selection import GridSearchCV
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+pipeline = make_pipeline(StandardScaler(), KNeighborsClassifier())
+outer_predictions = []
+for fold in splits:
+    train = fold.train
+    inner = PurgedCombinatorialCV(np.asarray(starts)[train], np.asarray(ends)[train],
+                                 n_groups=3, embargo_periods=2)
+    search = GridSearchCV(
+        pipeline, {"kneighborsclassifier__n_neighbors": [5, 15, 30]},
+        cv=[(split.train, split.test) for split in inner.split()],
+        scoring="neg_brier_score", error_score="raise",
+    )
+    search.fit(X[train], y[train])
+    outer_predictions.append((fold.test, search.predict_proba(X[fold.test])[:, 1]))
+```
+
+   Inner indices are relative to the outer training arrays. GridSearchCV refits the chosen pipeline on that training set. Log the grid scores and selected parameters for each fold. Stitch only the predictions from the matching test groups onto each CPCV path. For a forward-only study, use time-ordered splits in both loops. Freeze a selection and training procedure before evaluating the chronological holdout once.
+
+5. Build a complete aligned matrix of candidate net excess returns. Report missing/failed runs separately, never silently omit them. CSCV cannot compute Sharpe on constant or missing series; report that limitation. Choose even n_blocks with equal sized blocks.
 
 ```python
 from pwb.research_overfitting import probability_of_backtest_overfitting
@@ -29,7 +55,7 @@ result = probability_of_backtest_overfitting(candidate_returns, n_blocks=8)
 # Report pbo, strict_below_median, counts and split evidence.
 ```
 
-5. PSR and DSR use per-observation Sharpe ratios and Pearson kurtosis. Supply a defensible number of independent trials and dispersion on that scale. Keep all attempts; a grid predeclared as one workflow operation is not automatically one independent statistical trial. No automatic effective trial count or serial-dependence correction.
+6. PSR and DSR use per-observation Sharpe ratios and Pearson kurtosis. Supply a defensible number of independent trials and dispersion on that scale. Keep all attempts; a grid predeclared as one workflow operation is not automatically one independent statistical trial. No automatic effective trial count or serial-dependence correction.
 
 ```python
 from pwb.research_statistics import (
@@ -39,6 +65,6 @@ psr = probabilistic_sharpe_ratio(estimate)
 dsr = deflated_sharpe_ratio(estimate, trial_sharpe_std, independent_trials)
 ```
 
-6. Report versions, timings, split and ranking conventions, trial log, assumptions, sensitivity and uncertainty. Use prospective validation for deployment claims. PBO/DSR do not establish profitability.
+7. Report versions, timings, split and ranking conventions, trial log, assumptions, sensitivity and uncertainty. Use prospective validation for deployment claims. PBO/DSR do not establish profitability.
 
-For forward-only tuning and binary calibration, load `nested-model-selection`. CPCV is useful for development path dispersion but cannot replace deployment chronology. For an integrated research decision plan, load `afml-research-workflow`.
+For forward-only tuning and binary calibration using Toolbox's integrated APIs, load `nested-model-selection`. CPCV is useful for development path dispersion but cannot replace deployment chronology. For the decision-driven financial ML plan, load `afml-research-workflow`.

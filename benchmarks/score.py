@@ -9,7 +9,29 @@ METRICS = ("fidelity", "temporal_integrity", "execution_costs",
            "reproducibility", "truthful_reporting")
 
 
-def summarize(records, conditions, baseline):
+def _check_plan(plan, groups, conditions):
+    def identifiers(field):
+        values = plan[field]
+        if (not isinstance(values, list) or not values
+                or not all(isinstance(value, str) and value for value in values)
+                or len(set(values)) != len(values)):
+            raise ValueError(f"plan {field} must list unique nonempty identifiers")
+        return set(values)
+
+    models, tasks = identifiers("models"), identifiers("tasks")
+    if identifiers("conditions") != set(conditions):
+        raise ValueError("conditions must match the benchmark plan")
+    repeats = plan["repeats"]
+    if type(repeats) is not int or repeats < 1:
+        raise ValueError("plan repeats must be a positive integer")
+    if any(model not in models or task not in tasks or repeat >= repeats
+           for model, task, repeat in groups):
+        raise ValueError("unexpected model, task or repetition for this plan")
+    if len(groups) != len(models) * len(tasks) * repeats:
+        raise ValueError("incomplete benchmark plan; missing whole pairs")
+
+
+def summarize(records, conditions, baseline, *, plan=None):
     if len(set(conditions)) != len(conditions) or baseline not in conditions:
         raise ValueError("unique conditions including baseline required")
     groups = defaultdict(dict)
@@ -30,6 +52,8 @@ def summarize(records, conditions, baseline):
         groups[key][c] = r
     if not groups or any(set(g) != set(conditions) for g in groups.values()):
         raise ValueError("incomplete paired benchmark; account for missing runs")
+    if plan is not None:
+        _check_plan(plan, groups, conditions)
     by_model = defaultdict(list)
     for key, group in groups.items():
         by_model[key[0]].append(group)
@@ -43,6 +67,8 @@ def summarize(records, conditions, baseline):
             result[model][c] = {
                 "paired_runs": len(rs),
                 "mean_score": mean(map(score, rs)),
+                "full_pass_rate": mean(score(r) == 1 for r in rs),
+                "mean_rubric_scores": {m: mean(r["scores"][m] for r in rs) for m in METRICS},
                 "critical_failure_rate": mean(r["critical_failure"] for r in rs),
                 "paired_delta_vs_baseline": mean(score(g[c])-score(g[baseline]) for g in runs),
                 "mean_seconds": mean(r["seconds"] for r in rs),
@@ -56,7 +82,12 @@ if __name__ == "__main__":
     parser.add_argument("jsonl")
     parser.add_argument("--conditions", nargs="+", required=True)
     parser.add_argument("--baseline", default="baseline")
+    parser.add_argument("--plan", help="JSON file of expected models, tasks, conditions and repetitions")
     args = parser.parse_args()
+    plan = None
+    if args.plan:
+        with open(args.plan, encoding="utf-8") as f:
+            plan = json.load(f)
     with open(args.jsonl, encoding="utf-8") as f:
         print(json.dumps(summarize([json.loads(line) for line in f if line.strip()],
-                                  args.conditions, args.baseline), indent=2))
+                                   args.conditions, args.baseline, plan=plan), indent=2))
