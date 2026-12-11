@@ -8,5 +8,7 @@
   },
   "homepage": "https://paperswithbacktest.com",
   "repository": "https://github.com/paperswithbacktest/quant-skills",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://paperswithbacktest.com/privacy",
+  "icon": "./assets/icon.png"
 }

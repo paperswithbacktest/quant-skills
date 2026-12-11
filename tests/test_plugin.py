@@ -41,4 +41,25 @@ class PluginTest(unittest.TestCase):
                                      entry["content"])
                 self.assertTrue(all(n.endswith("/SKILL.md") or n in {
                     "plugin.json", "mcp.json", ".mcp.json", ".claude-plugin/plugin.json",
-                    ".codex-plugin/plugin.json", "README.md", "LICENSE"} for n in names))
+                    ".codex-plugin/plugin.json", ".claude-plugin/marketplace.json",
+                    ".agents/plugins/marketplace.json", "assets/icon.png", "README.md",
+                    "LICENSE"} for n in names))
+
+    def test_marketplaces_install_the_packaged_plugin(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "plugin.zip"
+            build_plugin(path)
+            with ZipFile(path) as archive:
+                manifest = json.loads(archive.read("plugin.json"))
+                for filename in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+                    marketplace = json.loads(archive.read(filename))
+                    self.assertEqual(marketplace["name"], "papers-with-backtest")
+                    self.assertEqual(len(marketplace["plugins"]), 1)
+                    entry = marketplace["plugins"][0]
+                    self.assertEqual(entry["name"], manifest["name"])
+                    self.assertEqual(entry["source"], "./")
+                interface = manifest["extensions"]["com.openai"]["interface"]
+                claude = json.loads(archive.read(".claude-plugin/plugin.json"))
+                self.assertEqual(claude["privacyPolicyUrl"], interface["privacyPolicyURL"])
+                for icon in (claude["icon"], interface["logo"]):
+                    self.assertTrue(archive.read(icon.removeprefix("./")).startswith(b"\x89PNG\r\n\x1a\n"))

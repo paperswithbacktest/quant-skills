@@ -1,0 +1,17 @@
+{
+  "name": "papers-with-backtest",
+  "interface": {
+    "displayName": "Papers With Backtest"
+  },
+  "plugins": [
+    {
+      "name": "pwb-quant-skills",
+      "source": "./",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
