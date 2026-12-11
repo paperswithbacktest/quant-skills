@@ -15,6 +15,8 @@ named strategy. It can resume after the chat or server restarts.
 | Paper | An explicit simulated account and reconciled orders, fills and positions |
 | Monitoring | Alerts, a tested stop and a manual recovery path |
 
+The optional `pwb-find-better-strategy` skill owns the investment decision from a falsifiable idea through a frozen, cost-aware holdout. It can run independently of the beginner guide and state ledger. Install the technical skills from `profiles/codex-minimal/skills/` alongside it when evaluating real PWB data, producing Tradewind execution evidence or preparing an authorized paper proposal.
+
 Load a technical skill when that phase needs it. For example, use the short
 Tradewind replay guide for a funded smoke test and the research API guide for
 a CPCV/PBO receipt. A failed look-ahead, funding or smoke check sends the user
