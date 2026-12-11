@@ -13,14 +13,14 @@ or documentation from the restrictive fork.
 |---|---|---|
 | Standard activity bars, filters | Tick/volume/notional bars and CUSUM merged (Toolbox #139) | Time bars, adaptive imbalance/run bars, streaming and calibration |
 | Labeling | Triple barrier, meta-labels merged | Additional labeling conventions and event selection validation |
-| Sampling / sample weights | Sequential bootstrap, average uniqueness, event indicator and return attribution merged; time-decay factors in [#141](https://github.com/paperswithbacktest/pwb-toolbox/pull/141) (see PR for status) | Scalable sparse implementation, ensemble integration |
+| Sampling / sample weights | Sequential bootstrap, average uniqueness, event indicator and return attribution merged; time-decay factors merged ([#141](https://github.com/paperswithbacktest/pwb-toolbox/pull/141)) | Scalable sparse implementation, ensemble integration |
 | Features | Fixed-width fractional difference merged | Stationarity order selection, advanced features |
-| CV | Purged/CPCV and synthetic Tradewind integration merged | Nested tuning, prospective benchmarks |
+| CV | Purged/CPCV and synthetic Tradewind integration merged; nested tuning example in financial-ml-validation | Prospective benchmarks |
 | Backtest statistics | PSR, DSR, PBO/CSCV merged | Effective trials sensitivity, track record, drawdown and additional corrections |
 | Bet sizing | Probability sizing merged (#139) | Concurrent bets, dynamic sizing, calibration and reserve/mixture methods |
 | Allocation | Long-only HRP merged | HERC, NCO, CLA, risk/covariance estimators |
 | Feature importance / ensemble | MDI/MDA/SFI with purged folds merged (#140) | Orthogonal features, sequential bagging, nested tuning |
-| Structural breaks | Fixed-break Chow and BSADF statistics in [#141](https://github.com/paperswithbacktest/pwb-toolbox/pull/141) (see PR for status) | Critical-value calibration, structural CUSUM, additional tests |
+| Structural breaks | Fixed-break Chow and BSADF statistics merged ([#141](https://github.com/paperswithbacktest/pwb-toolbox/pull/141)) | Critical-value calibration, structural CUSUM, additional tests |
 | Microstructure / entropy | Tick rule, Roll, Amihud, discrete Shannon and conditional entropy merged (#140) | Corwin–Schultz, Kyle, advanced entropy and feature generators |
 | Dependence / clustering | Planned | Information measures, distances, clustering diagnostics |
 | Online allocation | Inventory only | Explicit scope and independent evaluation of each portfolio algorithm |

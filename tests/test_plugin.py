@@ -21,10 +21,8 @@ class PluginTest(unittest.TestCase):
         endpoint = "https://paperswithbacktest.com/api/mcp"
         portable = json.loads((ROOT / "mcp.json").read_text())["mcpServers"]["papers-with-backtest"]
         compat = json.loads((ROOT / ".mcp.json").read_text())["mcpServers"]["papers-with-backtest"]
-        self.assertEqual(portable["url"], endpoint)
+        self.assertEqual(portable, {"type": "streamable-http", "url": endpoint})
         self.assertEqual(compat, {"type": "http", "url": endpoint})
-        self.assertEqual(portable["type"], "streamable-http")
-        self.assertEqual(portable["extensions"]["com.openai"]["auth"]["client"]["mode"], "dcr")
 
     def test_zip_is_reproducible_and_allowlisted(self):
         with TemporaryDirectory() as temp:
