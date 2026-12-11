@@ -36,3 +36,12 @@ ships original instructions and uses the PWB research APIs.
 
 These observations follow from source review. No external collection was run
 or imported into the plugin and there are no comparative performance results.
+
+## AFML workflow adaptation and additional source observations
+
+- [afml-book-skill](https://github.com/nutdnuy/afml-book-skill/tree/0c8a19fade178a12ef89238719085994f99473d6): inspected main skill, decision sheet, patterns and chapter 9. Use the integrated research contract, phase-specific method selection, information intervals, proper probability scoring and nested calibration as methodological inspiration. No license file located; no upstream text/code bundled. Our independently authored `afml-research-workflow` maps the methods to actual PWB APIs.
+- Internal private PWB papers: sampled GUIDELINES, strategy rules, README field rules and internal workflow; use generic factor-fidelity, availability, fill timing and reproducible execution checks, without copying private strategies or documentation.
+- Observed GitHub metadata (11 Dec 2026): tradermonty 10,575 stars; agiprolabs 624; ML4T skills 68; Kryhr 2; JayLunia 0; mlfinpy 95; skfolio 2,750; ML4T Diagnostic 60. These are not quality scores. Our attempted pinned Kryhr file lookup failed; no adoption from that source.
+- Skfolio's public documentation helped distinguish clustered covariance optimization from exact HERC/NCO variants. The new PWB allocators specify their objectives and limits instead of asserting full cross-library parity.
+
+Source: [López de Prado's published innovations](https://www.quantresearch.org/Innovations.htm). No external scripts were run; comparative benchmarks remain necessary.

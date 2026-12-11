@@ -23,3 +23,7 @@ An incomplete trailing bar is omitted by default. These are standard bars,
 not adaptive imbalance/run bars. Test trade/volume/notional conservation,
 prefix causality, and timestamp semantics. Make features available only at
 bar completion, and execute orders on subsequently available prices in Tradewind.
+
+## Adaptive bars
+
+If the installed Toolbox supports it, use `pwb.research_adaptive_bars.adaptive_bars` with expected tick count and unconditional expected buy/sell activity calibrated from preceding observations. Select imbalance or runs mode and tick/volume/dollar units. Freeze the threshold at each bar start; update expectations causally. Inspect capped closes and partial bars rather than treating every close as an information threshold. Do not confuse runs with longest consecutive same-side trades. Reproduce prefix tests before using the clock in downstream labels.

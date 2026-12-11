@@ -66,3 +66,5 @@ dsr = deflated_sharpe_ratio(estimate, trial_sharpe_std, independent_trials)
 ```
 
 7. Report versions, timings, split and ranking conventions, trial log, assumptions, sensitivity and uncertainty. Use prospective validation for deployment claims. PBO/DSR do not establish profitability.
+
+For forward-only tuning and binary calibration using Toolbox's integrated APIs, load `nested-model-selection`. CPCV is useful for development path dispersion but cannot replace deployment chronology. For the decision-driven financial ML plan, load `afml-research-workflow`.

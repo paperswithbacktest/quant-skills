@@ -8,13 +8,16 @@ agent skill collections.
 
 ## Skills
 
+Start with `afml-research-workflow` for a decision-driven financial ML research plan; load individual methods on demand.
+
 - Getting started: pwb-getting-started, market-data-selection.
 - Academic research: alpha-discovery, paper-to-strategy, strategy-replication.
 - Validation: backtest-audit, common-pitfalls, financial-ml-validation,
   overfitting-detection, strategy-falsification, regime-analysis.
 - Financial ML and allocation: event-labeling, fractional-differentiation,
   sequential-bootstrap, portfolio-construction, activity-bars, probability-bet-sizing,
-  feature-importance, market-microstructure, entropy-features, structural-breaks.
+  feature-importance, market-microstructure, entropy-features, structural-breaks,
+  nested-model-selection, sequential-ensemble, feature-dependence.
 - Iteration: strategy-improvement, transaction-cost-modeling, quant-autoresearch.
 
 ## Install
@@ -65,12 +68,12 @@ environment and install the reviewed source snapshot:
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install \
-  "paperswithbacktest @ git+https://github.com/paperswithbacktest/pwb-toolbox.git@de9776ddf77fdf0ad521e839b4eec65342f96c31" \
+  "paperswithbacktest @ git+https://github.com/paperswithbacktest/pwb-toolbox.git@dd5f8eb6b48bd0f7a63076fe68cc58556cca822d" \
   "tradewind==0.0.9" "pandas==2.3.3" "numpy==2.2.6"
 ```
 
 Keep catalog replication environments on their original pins. See the
-[offline Tradewind smoke test](https://github.com/paperswithbacktest/pwb-toolbox/blob/de9776ddf77fdf0ad521e839b4eec65342f96c31/docs/research-workflow.md)
+[offline Tradewind smoke test](https://github.com/paperswithbacktest/pwb-toolbox/blob/dd5f8eb6b48bd0f7a63076fe68cc58556cca822d/docs/research-workflow.md)
 and [method coverage](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/afml-coverage.md).
 
 ## Build and distribute
@@ -91,6 +94,8 @@ restricted data, credentials or unpublished research. Add scientific references,
 testable examples and explicit assumptions. See [architecture](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/architecture.md).
 
 ## Method coverage
+
+See [source selection and adaptation audit](docs/source-audit.md) for workflow provenance.
 
 See [the AFML / mlfinlab functional coverage map](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/afml-coverage.md). Algorithms are independently implemented from scientific definitions; no source code from the restrictive fork is redistributed.
 
