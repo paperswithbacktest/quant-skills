@@ -1,7 +1,7 @@
 {
   "name": "pwb-quant-skills",
-  "version": "0.2.1",
-  "description": "Research, replicate and validate systematic trading strategies with PWB Toolbox and Tradewind.",
+  "version": "0.3.0",
+  "description": "Four agent skills to find, backtest, stress-test and improve trading strategies on Papers With Backtest data with pwb-toolbox and Tradewind.",
   "author": {
     "name": "Papers With Backtest",
     "url": "https://paperswithbacktest.com"
