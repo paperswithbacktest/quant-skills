@@ -51,6 +51,12 @@ directory has a separate submission and review process.
 For a short local profile focused on execution and research API receipts, see
 the [experimental Codex profile](profiles/codex-minimal/README.md).
 
+### Guided strategy development
+
+For a step-by-step workflow that stores checkpoints in a local MCP server,
+see [strategy development](workflows/strategy-development/README.md).
+Use the workflow for orchestration and load technical skills at the relevant step.
+
 ### Use the skills over MCP
 
 The bundled MCP server connects to `https://paperswithbacktest.com/api/mcp`.

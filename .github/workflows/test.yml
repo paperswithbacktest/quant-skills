@@ -24,6 +24,20 @@ jobs:
           name: pwb-quant-skills
           path: dist/
           if-no-files-found: error
+  strategy-workflow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'mcp==1.30.0'
+      - working-directory: workflows/strategy-development
+        run: |
+          python -m unittest -q test_workflow.py
+          python smoke_mcp.py
   release:
     if: github.event_name == 'push' && (github.ref_type == 'tag' || github.ref == 'refs/heads/main')
     concurrency:
