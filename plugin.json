@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pwb-quant-skills",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Four agent skills to find, backtest, stress-test and improve trading strategies on Papers With Backtest data with pwb-toolbox and Tradewind.",
   "author": {
     "name": "Papers With Backtest",

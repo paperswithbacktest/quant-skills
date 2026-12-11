@@ -31,7 +31,7 @@ From a checkout: `claude --plugin-dir /absolute/path/to/quant-skills`.
 **Codex CLI**
 
 ```sh
-codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.3.0
+codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.3.1
 codex plugin add pwb-quant-skills@papers-with-backtest
 ```
 

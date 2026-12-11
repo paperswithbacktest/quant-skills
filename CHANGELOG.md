@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1
+
+### Changed
+
+- `pwb-backtest` and `pwb-stress-test`: `decision_time` cuts only the
+  engine's bars. Daily data a strategy loads itself (`load_dataset`,
+  `get_pricing`) keeps the day's close and looks ahead unless lagged a day;
+  the harness's `execution` check sees such a loader only inside the
+  strategy's class. `pwb-backtest` trimmed to stay within 600 words.
+
 ## 0.3.0
 
 Four skills, one per use case, each built on the PWB catalog, point-in-time
