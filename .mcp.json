@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "papers-with-backtest": {
+      "type": "http",
+      "url": "https://paperswithbacktest.com/api/mcp"
+    }
+  }
+}
