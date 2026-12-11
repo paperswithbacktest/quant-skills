@@ -1,7 +1,8 @@
 # Codex minimal profile pilot
 
 Use PWB instructions for concrete integration contracts. The experimental
-profile has two skills and 399 words. Install either skill alone for its task.
+profile started with two skills and 399 words. The follow-up validated a third
+small skill for simulator proposals. Install the relevant skill alone for each task.
 The release bundle still builds from the canonical `skills/` directory.
 
 ## Measured cases
@@ -31,6 +32,15 @@ baseline on two tasks. The first short API note still allowed integer
 timestamps. The final note covers actual datetimes and the collection
 returned by `result.splits`; it passed the earlier task and the new
 contrarian case.
+
+## Follow-up on the simulator CLI
+
+Two additional tasks construct a local `tradewind.live.daily` proposal: one
+asserts simulator and account currencies, the other also blocks on stale prices
+or a failed sleeve. The real Tradewind 0.0.9 argument parser rejected both
+baseline programs. With [pwb-paper-proposal](../profiles/codex-minimal/skills/pwb-paper-proposal/SKILL.md),
+both passed two configurations each. Arguments were validated offline. These
+trials did not connect to a broker or execute an order.
 
 ## Scope
 
