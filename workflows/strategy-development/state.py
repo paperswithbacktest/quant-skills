@@ -6,10 +6,10 @@ import re
 import sqlite3
 
 STAGES = {
-    "idea": (("hypothesis", "metric"), "Write a falsifiable idea and choose one benchmark and rejection criterion."),
+    "idea": (("hypothesis", "metric"), "Write a falsifiable idea and freeze the tradable benchmark and net risk-return criteria."),
     "data": (("availability", "rights"), "Pin one usable data sample, its availability and rights."),
     "strategy": (("rule", "smoke"), "Implement the rule and save an executable smoke-test receipt."),
-    "validation": (("fees", "holdout"), "Save the net-cost comparison and chronological holdout result."),
+    "validation": (("fees", "holdout"), "Save the chronological holdout versus the benchmark, including net Sharpe, drawdown, Calmar and cost stress."),
     "repo": (("commit", "run_receipt"), "Prepare a reviewed commit and a reproduction receipt."),
     "paper": (("paper_identity", "reconciled"), "Confirm the simulated account and reconcile orders, fills and positions."),
     "monitor": (("alerts", "halt_test"), "Test operational alerts, halt and manual recovery."),
