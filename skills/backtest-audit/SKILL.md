@@ -17,3 +17,5 @@ Review source and actual data flow, not only reported Sharpe.
 Run a future-data perturbation test: changing observations after cutoff must not change earlier features, signals or orders, conditional on identical initial state and inputs. Add small synthetic fixtures for suspected issues. A static scan alone cannot prove absence of leakage.
 
 Report each finding with severity, code location, reproducible evidence, impact and fix. Report tests actually run and unresolved limitations. Block claims of robustness when critical findings remain.
+
+For PWB catalog-style code, read the current harness guide and verify that `run_strategy()` returns the expected strategy object, bound as `strategy` in `__main__` when the harness requires it. Audit data availability (actual filing/announcement time rather than quarter end), symbol joins and membership at rebalance, and signal versus fill time. Run a deliberately shifted or perturbed-data fixture; passing a static scan alone cannot close a causal finding. Reconcile independently measured costs, NAV and benchmark conventions.

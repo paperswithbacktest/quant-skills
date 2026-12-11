@@ -8,13 +8,16 @@ agent skill collections.
 
 ## Skills
 
+Start with `afml-research-workflow` for a decision-driven financial ML research plan; load the individual methods on demand.
+
 - Getting started: pwb-getting-started, market-data-selection.
 - Academic research: alpha-discovery, paper-to-strategy, strategy-replication.
 - Validation: backtest-audit, common-pitfalls, financial-ml-validation,
   overfitting-detection, strategy-falsification, regime-analysis.
 - Financial ML and allocation: event-labeling, fractional-differentiation,
   sequential-bootstrap, portfolio-construction, activity-bars, probability-bet-sizing,
-  feature-importance, market-microstructure, entropy-features, structural-breaks.
+  feature-importance, market-microstructure, entropy-features, structural-breaks,
+  nested-model-selection, sequential-ensemble, feature-dependence.
 - Iteration: strategy-improvement, transaction-cost-modeling, quant-autoresearch.
 
 ## Install
@@ -90,6 +93,8 @@ restricted data, credentials or unpublished research. Add scientific references,
 testable examples and explicit assumptions. See [architecture](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/architecture.md).
 
 ## Method coverage
+
+See also [source selection and adaptation audit](docs/source-audit.md) for the reasoning behind the workflows and benchmark baselines.
 
 See [the AFML / mlfinlab functional coverage map](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/afml-coverage.md). Algorithms are independently implemented from scientific definitions; no source code from the restrictive fork is redistributed.
 

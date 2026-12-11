@@ -14,3 +14,5 @@ description: Orchestrate bounded, reproducible research loops for systematic tra
 7. Stop at budget or predefined decision threshold. Produce a research report with evidence, failed hypotheses, limitations and next proposed experiment. Publication and live deployment require separate review.
 
 Do not claim to have executed tests or experiments unless their output is available.
+
+For financial ML, start with `afml-research-workflow`. Freeze a machine-readable experiment specification and reject unaccounted trials; consult current API capabilities before any remote write. Independent evaluation is required even if synthetic unit tests pass.

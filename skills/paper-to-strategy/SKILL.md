@@ -14,3 +14,5 @@ description: Translate an academic trading paper into a faithful, executable str
 7. Report measured results, adaptations, limitations and a replication verdict. If evidence is insufficient, report inconclusive. Do not silently optimize the replication to match the paper.
 
 Output: specification, evidence matrix, code, tests, reproducible run command, comparison table and verdict. Never redistribute restricted papers, code or data.
+
+For PWB-compatible replication, separate the paper's rules from implementation adaptations; test each factor's formula, lookback, units, availability and exact universe against the source methodology. Match the paper's reported evaluation windows before discussing post-publication results. A runnable strategy with a changed economic rule is not a faithful replication. Use the actual installed harness contract rather than copying legacy imports or assuming an arbitrary start date.
