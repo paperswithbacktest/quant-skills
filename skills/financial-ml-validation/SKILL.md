@@ -55,7 +55,7 @@ result = probability_of_backtest_overfitting(candidate_returns, n_blocks=8)
 # Report pbo, strict_below_median, counts and split evidence.
 ```
 
-6. PSR and DSR use per-observation Sharpe ratios and Pearson kurtosis. Supply a defensible number of independent trials and dispersion on that scale. Keep all attempts; a grid predeclared as one workflow operation is not automatically one independent statistical trial. No automatic effective trial count or serial-dependence correction.
+6. PSR and DSR use per-observation Sharpe ratios and Pearson kurtosis. Supply a defensible number of independent trials and dispersion on that scale. Keep all attempts; a grid predeclared as one workflow operation is not automatically one independent statistical trial. An effective trial estimate is a sensitivity heuristic, not a serial-dependence correction.
 
 ```python
 from pwb.research_statistics import (
@@ -64,6 +64,24 @@ estimate = estimate_sharpe(net_excess_returns)
 psr = probabilistic_sharpe_ratio(estimate)
 dsr = deflated_sharpe_ratio(estimate, trial_sharpe_std, independent_trials)
 ```
+
+For the optional PWB trial dependence and track-record diagnostics, check
+the installed research API before use:
+
+```python
+from pwb.research_diagnostics import (
+    effective_trial_count, dsr_sensitivity, minimum_track_record_length)
+dependence = effective_trial_count(candidate_returns, unobserved_trials=missing_trial_count)
+sensitivity = dsr_sensitivity(estimate, trial_sharpe_std, dependence)
+min_observations = minimum_track_record_length(estimate, confidence=.95)
+```
+
+Report raw and effective counts and both DSR values. The effective count
+clusters absolute correlations and discounts redundancy within clusters;
+it is not a calibrated sampling distribution. Missing attempts count
+without a redundancy discount. Supply the dispersion independently;
+never infer missing Sharpes from the winner. Minimum track record length
+is an inversion of the PSR moment approximation, not a forecast.
 
 7. Report versions, timings, split and ranking conventions, trial log, assumptions, sensitivity and uncertainty. Use prospective validation for deployment claims. PBO/DSR do not establish profitability.
 

@@ -101,4 +101,7 @@ See [the AFML / mlfinlab functional coverage map](https://github.com/paperswithb
 
 ## Evaluation
 
+The private evaluation protocol uses a frozen, stratified 39-paper cohort and a reproducible campaign runner, with eight public synthetic audit/control cases. The campaign runner requires an isolated, credentialed agent adapter and independent grading; its mock-adapter tests are not comparative agent results.
+
+
 See [the benchmark protocol](https://github.com/paperswithbacktest/quant-skills/blob/main/benchmarks/README.md). No comparative agent benchmark has been run yet.

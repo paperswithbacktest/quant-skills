@@ -16,8 +16,8 @@ or documentation from the restrictive fork.
 | Sampling / sample weights | Sequential bootstrap, average uniqueness, event indicator and return attribution merged; time-decay factors merged ([#141](https://github.com/paperswithbacktest/pwb-toolbox/pull/141)) | Scalable sparse implementation; sequential bagging merged (#145) |
 | Features | Fixed-width fractional difference merged | Stationarity order selection, advanced features |
 | CV | Purged/CPCV, synthetic Tradewind integration, nested walk-forward tuning and OOF binary calibration merged (#144) | Prospective benchmarks |
-| Backtest statistics | PSR, DSR, PBO/CSCV merged | Effective trials sensitivity, track record, drawdown and additional corrections |
-| Bet sizing | Probability sizing merged (#139) | OOF sigmoid calibration merged (#144); concurrent bets, dynamic sizing and reserve/mixture methods remain |
+| Backtest statistics | PSR, DSR, PBO/CSCV merged | Trial-count sensitivity and minimum track record (#146); drawdown and additional corrections remain |
+| Bet sizing | Probability sizing merged (#139) | OOF sigmoid calibration merged (#144); concurrent signal averaging (#146); dynamic sizing and reserve/mixture methods remain |
 | Allocation | Long-only HRP merged | Fixed-cut volatility HERC-style and nested minimum-variance NCO-style merged (#145); full HERC/NCO, CLA and automatic risk/covariance selection remain |
 | Feature importance / ensemble | MDI/MDA/SFI with purged folds merged (#140) | Standardized PCA and sequential bagging merged (#145), nested tuning merged (#144) |
 | Structural breaks | Fixed-break Chow and BSADF statistics merged ([#141](https://github.com/paperswithbacktest/pwb-toolbox/pull/141)) | Critical-value calibration, structural CUSUM, additional tests |
