@@ -47,6 +47,8 @@ codex mcp add pwb-strategy-workflow -- \
 - `workflow_revise` reopens a changed phase and its dependents. Prior events
   remain in the local database.
 
+The offline research adapter can call `compare_after_smoke` from `research_batch.py`. It runs a smoke for each declared candidate using the existing replay callback, checks the execution, look-ahead, costs and funding receipts, and passes only eligible candidates to the existing comparison callback. The result retains blocked candidates and their smoke evidence.
+
 Evidence is recorded for review. The ledger validates the shape and order of
 evidence pointers. A reviewer still checks their contents. Keep the database,
 qualified datasets, broker state and credentials out of Git. A compact
@@ -68,7 +70,7 @@ or retry. The MCP tools run locally and record checkpoint evidence.
 Run the workflow checks from this directory:
 
 ```sh
-/absolute/project/.venv-workflow/bin/python -m unittest -q test_workflow.py
+/absolute/project/.venv-workflow/bin/python -m unittest -q test_workflow.py test_research_batch.py
 /absolute/project/.venv-workflow/bin/python smoke_mcp.py
 ```
 
