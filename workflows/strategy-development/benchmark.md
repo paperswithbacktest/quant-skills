@@ -37,3 +37,26 @@ Further coverage includes multi-session paper validation in an authorized
 environment, intraday data and exchange-specific calendars, and complex
 instruments or corporate actions outside the tested cases. Compare additional
 models and repeat ambiguous tasks before promoting another technical guide.
+
+## Open investment research missions
+
+Two paired ETF allocation missions used the same technical skills, Codex
+model and real local Toolbox and Tradewind adapters. The model proposed
+allocations through a constrained rule schema and chose which tools to call.
+Tools could inspect the development data, run an execution smoke, compare
+three configurations at base and stressed costs, and produce a PBO receipt.
+The runner froze the choices before testing a later historical period.
+
+With two tool turns, the workflow arm completed both smoke tests and stopped
+before a development comparison in both missions. The technical-only arm
+completed both comparisons. In a symmetric extension without access to the
+earlier holdout results, both arms completed both comparisons and PBO checks.
+The workflow selected better net Sharpe and Calmar in these two cases, with
+slightly deeper drawdowns than the technical-only finalists. Both arms cleared
+one of two incumbent-relative gates. The workflow allocation that cleared its
+gate still trailed an equal-weight comparator on Calmar and drawdown.
+
+The extension reused the same test period and is exploratory. The small
+sample does not establish a general performance gain. The experimental guide
+now asks the agent to reserve a development comparison before freezing and
+to flag research as incomplete if the available evidence ends at the smoke.
