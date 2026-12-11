@@ -1,6 +1,6 @@
 {
   "name": "pwb-quant-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Research, replicate and validate systematic trading strategies with PWB Toolbox and Tradewind.",
   "author": {
     "name": "Papers With Backtest",

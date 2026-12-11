@@ -97,6 +97,7 @@ python benchmarks/synthetic_cases.py --seed 42 --output /tmp/quant-audit-cases
 ```
 
 This creates separate prompts and evaluator-only expected findings, with
-both faulty and valid controls. These are known-answer public fixtures,
+12 cases including faulty and valid controls, a numerical fill reconciliation,
+and tasks on vintage data, regimes and replication fidelity. These are known-answer public fixtures,
 not evidence of an unseen benchmark. CI tests exercise staging, seeded
 schedule and resume with a mock adapter, not a real model.
