@@ -42,6 +42,7 @@ unless a variant is distinguishably better on evidence it was not tuned on.
 ```python
 from paired_improvement import decide  # examples/paired_improvement.py
 decide(reference_net, variant_net, trials=N, trial_sharpe_std=s)
+# s: std of the variants' DAILY Sharpe ratios (not annualised; annual / 15.9)
 # -> {"gain_ci": (low, high), "dsr": ..., "decision": "keep reference" | "adopt variant"}
 ```
 

@@ -31,7 +31,13 @@ def block_bootstrap_ci(diff: pd.Series, block=21, draws=2000, seed=0, periods=25
 
 
 def decide(reference, variant, trials, trial_sharpe_std, dsr_floor=0.95):
-    """'adopt variant' only if the paired gain is distinguishable AND survives N."""
+    """'adopt variant' only if the paired gain is distinguishable AND survives N.
+
+    ``trial_sharpe_std`` is the dispersion of the variants' Sharpe ratios in
+    the units of the returns, daily and NOT annualised (an annual 0.3 is
+    0.3 / sqrt(252) = 0.019): ``deflated_sharpe_ratio`` compares it with a
+    per-period Sharpe, and an annual figure deflates every variant to 0.
+    """
     diff = paired_difference(reference, variant)
     low, high = block_bootstrap_ci(diff)
     dsr = deflated_sharpe_ratio(estimate_sharpe(variant.loc[diff.index].to_numpy()),
