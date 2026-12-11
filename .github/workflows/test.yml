@@ -25,7 +25,10 @@ jobs:
           path: dist/
           if-no-files-found: error
   release:
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && (github.ref_type == 'tag' || github.ref == 'refs/heads/main')
+    concurrency:
+      group: quant-skills-publish
+      cancel-in-progress: false
     needs: structure
     runs-on: ubuntu-latest
     permissions:
@@ -42,8 +45,33 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(jq -er .version plugin.json)
-          test "$GITHUB_REF_NAME" = "v$version"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
           (cd dist && sha256sum -c SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
-            --title "PWB Quant Skills $version" \
-            dist/skills.json dist/pwb-quant-skills.zip dist/SHA256SUMS
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$GITHUB_REF_NAME" = "$tag"
+          else
+            # A version bump on main is the explicit release trigger. Do not
+            # publish a stale main run or replace an existing release.
+            current=$(git ls-remote origin refs/heads/main | cut -f1)
+            if [[ "$current" != "$GITHUB_SHA" ]]; then
+              echo "Main advanced; its newer CI run owns publication."
+              exit 0
+            fi
+          fi
+          if gh release view "$tag" --json tagName >/dev/null 2>&1; then
+            echo "Version already released; no changes made."
+            exit 0
+          fi
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            gh release create "$tag" --verify-tag --generate-notes \
+              --title "PWB Quant Skills $version" \
+              dist/skills.json dist/pwb-quant-skills.zip dist/SHA256SUMS
+          else
+            # Refuse to reuse a pre-existing, potentially unrelated tag.
+            existing=$(git ls-remote origin "refs/tags/$tag")
+            test -z "$existing"
+            gh release create "$tag" --target "$GITHUB_SHA" --generate-notes \
+              --title "PWB Quant Skills $version" \
+              dist/skills.json dist/pwb-quant-skills.zip dist/SHA256SUMS
+          fi

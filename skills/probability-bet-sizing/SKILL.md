@@ -23,3 +23,11 @@ Apply exposure limits, leverage, liquidity, financing and portfolio risk
 separately. Backtest actual orders and costs in Tradewind. Compare fixed-size
 and simple calibrated sizing baselines. Report calibration, turnover,
 drawdown and independent holdout; do not infer profitability from confidence.
+
+For simultaneous signals in one instrument, the optional
+`pwb.research_diagnostics.average_active_bets(decisions, starts, ends, sizes)`
+averages bounded signed targets over half-open active intervals; zero
+when nothing is active. Only pass expiries or closure events known at the
+decision. A realized future barrier end is not a known expiry; use an
+event-driven update for such closures. Apply portfolio-level constraints
+after aggregation and execute separately in Tradewind.
