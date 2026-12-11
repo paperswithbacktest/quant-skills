@@ -36,7 +36,7 @@ For a local checkout, start Claude Code with
 ### Codex CLI
 
 ```sh
-codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.1.1
+codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.2.0
 codex plugin add pwb-quant-skills@papers-with-backtest
 ```
 
@@ -68,12 +68,12 @@ environment and install the reviewed source snapshot:
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install \
-  "paperswithbacktest @ git+https://github.com/paperswithbacktest/pwb-toolbox.git@dd5f8eb6b48bd0f7a63076fe68cc58556cca822d" \
+  "paperswithbacktest @ git+https://github.com/paperswithbacktest/pwb-toolbox.git@b3a193c91afa66c6f105ba2e7e51c2b87e272719" \
   "tradewind==0.0.9" "pandas==2.3.3" "numpy==2.2.6"
 ```
 
 Keep catalog replication environments on their original pins. See the
-[offline Tradewind smoke test](https://github.com/paperswithbacktest/pwb-toolbox/blob/dd5f8eb6b48bd0f7a63076fe68cc58556cca822d/docs/research-workflow.md)
+[offline Tradewind smoke test](https://github.com/paperswithbacktest/pwb-toolbox/blob/b3a193c91afa66c6f105ba2e7e51c2b87e272719/docs/research-workflow.md)
 and [method coverage](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/afml-coverage.md).
 
 ## Build and distribute
