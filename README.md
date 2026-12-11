@@ -13,7 +13,7 @@ agent skill collections.
 - Validation: backtest-audit, common-pitfalls, financial-ml-validation,
   overfitting-detection, strategy-falsification, regime-analysis.
 - Financial ML and allocation: event-labeling, fractional-differentiation,
-  sequential-bootstrap, portfolio-construction.
+  sequential-bootstrap, portfolio-construction, activity-bars, probability-bet-sizing.
 - Iteration: strategy-improvement, transaction-cost-modeling, quant-autoresearch.
 
 Each directory in skills/ is an Agent Skill. Consult your client's current
@@ -62,6 +62,10 @@ account capabilities. Keep experiments local by default. Never bypass data right
 Respect Apache-2.0 and third-party licenses. Do not include proprietary strategies,
 restricted data, credentials or unpublished research. Add scientific references,
 testable examples and explicit assumptions. See [architecture](docs/architecture.md).
+
+## Method coverage
+
+See [the AFML / mlfinlab functional coverage map](docs/afml-coverage.md). Algorithms are independently implemented from scientific definitions; no source code from the restrictive fork is redistributed.
 
 ## Evaluation
 

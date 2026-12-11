@@ -7,6 +7,8 @@ description: Measure overlapping-label uniqueness and resample training events w
 
 Reference: López de Prado, AFML chapter 4. Build a binary bar-by-event indicator matrix from training-fold events only, using the actual event information intervals and observed bar calendar. Every event must cover at least one bar.
 
+For one asset, the new `event_indicator(bars, starts, ends)` helper constructs the dense return-endpoint matrix for (start, end]. Pass explicit aligned DatetimeIndex inputs, only training-fold events, and keep the allocation under max_cells. `return_attribution_weights(indicator, log_returns)` allocates each realized log return across concurrent events and normalizes absolute event attribution to mean one. A zero total is undefined, not silently imputed. Check whether these APIs are available in the installed version.
+
 ```python
 from pwb.research_sampling import average_uniqueness, sequential_bootstrap
 uniqueness = average_uniqueness(indicator)
