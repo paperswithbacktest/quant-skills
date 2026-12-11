@@ -33,7 +33,27 @@ python scripts/build_bundle.py --output dist/skills.json
 python -m unittest discover -s tests -v
 ```
 
-Planned MCP and native client packaging is separate from the instruction bundle.
+## Native plugin package
+
+The root portable Agent Plugins manifest and compatibility manifests package
+the same skills and the existing remote PWB MCP endpoint. No credentials
+are included; authenticate with your PWB account and respect its rights.
+
+```sh
+python scripts/build_plugin.py --output dist/pwb-quant-skills.zip
+```
+
+For local Claude Code testing, clone this repository and run
+`claude --plugin-dir /absolute/path/to/quant-skills`. Validate with
+`claude plugin validate /absolute/path/to/quant-skills`.
+For OpenAI-compatible clients, use the portable package or the Codex
+compatibility manifest following the client's installation instructions.
+See [Claude plugin docs](https://code.claude.com/docs/en/plugins) and
+[OpenAI packaging docs](https://developers.openai.com/plugins/build/plugins).
+The manifests and archive are tested structurally; client installation,
+OAuth end-to-end testing and public marketplace approval remain separate.
+The OpenAI public directory requires a plugin submission and review.
+
 Use the official PWB MCP to discover current datasets, strategy catalog and
 account capabilities. Keep experiments local by default. Never bypass data rights.
 
@@ -42,3 +62,7 @@ account capabilities. Keep experiments local by default. Never bypass data right
 Respect Apache-2.0 and third-party licenses. Do not include proprietary strategies,
 restricted data, credentials or unpublished research. Add scientific references,
 testable examples and explicit assumptions. See [architecture](docs/architecture.md).
+
+## Evaluation
+
+See [the benchmark protocol](benchmarks/README.md). No comparative agent benchmark has been run yet.

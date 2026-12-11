@@ -1,0 +1,14 @@
+{
+  "name": "pwb-quant-skills",
+  "version": "0.1.0",
+  "description": "Research, replicate and validate systematic trading strategies with PWB Toolbox and Tradewind.",
+  "author": {
+    "name": "Papers With Backtest",
+    "url": "https://paperswithbacktest.com"
+  },
+  "homepage": "https://paperswithbacktest.com",
+  "repository": "https://github.com/paperswithbacktest/quant-skills",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
