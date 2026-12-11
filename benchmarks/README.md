@@ -54,3 +54,49 @@ and no critical failure), mean rubric scores before the critical-failure
 override, and paired score differences. The script does not launch agents,
 fetch papers or grade outputs.
 No comparative benchmark has been run in this repository yet.
+
+
+## Campaign preparation and execution
+
+A private 39-paper candidate manifest exists in PWB's private evaluator
+repository. Keep it and reference checkouts outside the agent workspace.
+Materialize the pinned PDFs (Git LFS), validate reference quality and
+rights, and use an isolated runner/adapter. The public repository contains
+no reference solutions.
+
+```sh
+python benchmarks/campaign.py prepare --manifest /private/manifest.json \
+  --papers /private/pinned-papers-checkout --output /private/run-01 \
+  --config /private/config.json
+python benchmarks/campaign.py run --campaign /private/run-01 --limit 2 -- /absolute/path/to/trusted-adapter
+```
+
+The config includes models, conditions, repeats, integer seed, positive
+timeout_seconds and token_budget, model_revisions and condition_revisions
+maps covering every identifier. Use filesystem-safe IDs and put full
+model names and source commits in revision maps. Each job is shuffled
+deterministically, gets a fresh PDF/prompt copy and a paired seed, and
+records an attempt status without retrying failures. Do not expose the
+campaign plan, private-evidence file, reference checkout or other run
+directories to an agent. The adapter is responsible for a real isolated
+environment, model/skill installation, equal rights, token enforcement,
+artifact collection and child-process cleanup. A subprocess cwd is not
+a security sandbox; do not run untrusted agent code on the evaluator host.
+
+The adapter reads one JSON request from stdin and returns a JSON object
+with status (completed/failed/budget_exhausted) and measured tokens.
+The runner records timeouts, errors and attempts in raw/ and keeps
+artifacts per run. It does not award scores: an independent reviewer
+must produce the JSONL records described above. Keep the environment
+and logs private; export aggregate authorized results only.
+
+For deterministic public regression fixtures:
+
+```sh
+python benchmarks/synthetic_cases.py --seed 42 --output /tmp/quant-audit-cases
+```
+
+This creates separate prompts and evaluator-only expected findings, with
+both faulty and valid controls. These are known-answer public fixtures,
+not evidence of an unseen benchmark. CI tests exercise staging, seeded
+schedule and resume with a mock adapter, not a real model.
