@@ -3,20 +3,7 @@
   "mcpServers": {
     "papers-with-backtest": {
       "type": "streamable-http",
-      "url": "https://paperswithbacktest.com/api/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "dcr"
-            },
-            "baseScopes": [
-              "mcp:read"
-            ]
-          }
-        }
-      }
+      "url": "https://paperswithbacktest.com/api/mcp"
     }
   }
 }

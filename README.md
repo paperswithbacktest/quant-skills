@@ -46,6 +46,7 @@ directory has a separate submission and review process.
 ### Use the skills over MCP
 
 The bundled MCP server connects to `https://paperswithbacktest.com/api/mcp`.
+The clients discover OAuth through the server's published MCP metadata.
 Sign in with your PWB account to call connected tools. `list_skills`
 discovers the available public documents and `get_skill` reads one by name.
 For offline research, use the installed skill instructions with local data
@@ -64,12 +65,12 @@ environment and install the reviewed source snapshot:
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install \
-  "paperswithbacktest @ git+https://github.com/paperswithbacktest/pwb-toolbox.git@3333725e3f9293087460b534303c834f0be65b60" \
+  "paperswithbacktest @ git+https://github.com/paperswithbacktest/pwb-toolbox.git@de9776ddf77fdf0ad521e839b4eec65342f96c31" \
   "tradewind==0.0.9" "pandas==2.3.3" "numpy==2.2.6"
 ```
 
 Keep catalog replication environments on their original pins. See the
-[offline Tradewind smoke test](https://github.com/paperswithbacktest/pwb-toolbox/blob/3333725e3f9293087460b534303c834f0be65b60/docs/research-workflow.md)
+[offline Tradewind smoke test](https://github.com/paperswithbacktest/pwb-toolbox/blob/de9776ddf77fdf0ad521e839b4eec65342f96c31/docs/research-workflow.md)
 and [method coverage](https://github.com/paperswithbacktest/quant-skills/blob/main/docs/afml-coverage.md).
 
 ## Build and distribute
