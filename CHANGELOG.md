@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.2
+
+### Changed
+
+- `pwb-stress-test`: a defect is rated high only with a measured number (a
+  direct count, or one rerun with and without the fix on a short window);
+  otherwise it is reported "to verify". "No material defect found" is an
+  explicit verdict, and failed robustness tests are no longer reported as
+  code defects. New targeted checks: borrow rate against the difficulty of
+  borrowing the short leg, calendar (bars without a session, prices copied
+  around holidays, date rules on calendar days) and undeclared settings
+  (exclusion lists, over-precise constants, grids that keep the best).
+  Same length (600 words).
+
 ## 0.3.1
 
 ### Changed
