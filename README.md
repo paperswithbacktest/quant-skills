@@ -37,18 +37,42 @@ codex plugin add pwb-quant-skills@papers-with-backtest
 
 **Over MCP.** The plugin connects the PWB MCP server,
 `https://paperswithbacktest.com/api/mcp` (sign in with a PWB account; catalog
-search is free). The MCP is to serve the same skills through `list_skills`
-and `get_skill`, from the same release tag.
+search is free). The MCP serves the same skills through `list_skills`
+and `get_skill`, from the same release tag (the website snapshot is v0.3.2
+since 15 December 2026). Some clients cache the tool list of a connector:
+reconnect it if `list_skills` and `get_skill` are missing.
 
 **Python.** The examples run with:
 
 ```sh
 python -m venv .venv
-.venv/bin/pip install "paperswithbacktest==0.2.9" "tradewind==0.0.9"
+.venv/bin/pip install "paperswithbacktest==0.2.15" "tradewind==0.2.1"
 ```
 
 Loading PWB data needs `PWB_API_KEY` (the MCP tool `issue_data_key` issues
 one). The tests run offline on synthetic data.
+
+## Compatibility
+
+| quant-skills | paperswithbacktest (`pwb`) | Tradewind | PWB website and MCP | Status |
+| --- | --- | --- | --- | --- |
+| v0.3.2 (current) | 0.2.15 (pinned), 0.2.9 | 0.2.1 (pinned), 0.0.9 | snapshot of v0.3.2 served by `list_skills` / `get_skill`; 38 MCP tools | 22 tests pass on both pairs (0.2.15 + 0.2.1 checked on 18 December 2026, 0.2.9 + 0.0.9 on release) |
+| v0.2.1 | 0.2.x | 0.0.x | served until 15 December 2026 (28 skills, replaced in 0.3.0) | superseded |
+
+The pins above are the versions the tests and CI run against. Newer patch
+versions usually work; the tests are the check. Tradewind 0.1.x is not
+tested here.
+
+## Other ways to install and directories
+
+- Own marketplace (this repository): works today with Claude Code and Codex
+  CLI, see Install.
+- Anthropic directory on claude.ai
+  ([how to submit](https://code.claude.com/docs/en/plugins/publish)) and OpenAI
+  plugin directory
+  ([how to submit](https://developers.openai.com/plugins/deploy/submission)):
+  not submitted yet, so the plugin is not listed there.
+- Community skill and MCP directories: not listed yet.
 
 ## Develop
 

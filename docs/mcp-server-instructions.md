@@ -28,7 +28,7 @@ never the full-sample Sharpe with `oos*`, and read `oosWindow.years` and
 `flags` beside every out-of-sample number.
 
 Backtests run on the user's machine, not here:
-`pip install "paperswithbacktest==0.2.9" "tradewind==0.0.9"`, a data key in
+`pip install "paperswithbacktest==0.2.15" "tradewind==0.2.1"`, a data key in
 `PWB_API_KEY` (`issue_data_key`; never print it), then `run_strategy`. To
 reproduce a catalog figure exactly, use the pins of `get_backtest_guide`.
 

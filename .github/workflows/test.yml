@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install "paperswithbacktest==0.2.9" "tradewind==0.0.9"
+      - run: python -m pip install "paperswithbacktest==0.2.15" "tradewind==0.2.1"
       - run: python -m unittest discover -s tests -v
         env:
           QS_REQUIRE_PWB: '1'

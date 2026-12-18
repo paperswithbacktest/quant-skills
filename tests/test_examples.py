@@ -1,7 +1,7 @@
 """Run the four skill examples offline, on synthetic data.
 
 The PWB loader is replaced by a synthetic panel; everything else is the
-installed paperswithbacktest 0.2.9 / Tradewind 0.0.9 code path. CI sets
+installed paperswithbacktest 0.2.15 / Tradewind 0.2.1 code path. CI sets
 QS_REQUIRE_PWB=1 so that a missing package fails instead of skipping.
 """
 import importlib.util
