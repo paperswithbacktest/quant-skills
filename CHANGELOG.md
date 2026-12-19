@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.3 - 2026-12-19
+
+Maintenance release: the instructions of the four skills are unchanged apart
+from the install line of `pwb-backtest`.
 
 ### Changed
 
