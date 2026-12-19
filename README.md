@@ -56,8 +56,13 @@ one). The tests run offline on synthetic data.
 
 | quant-skills | paperswithbacktest (`pwb`) | Tradewind | PWB website and MCP | Status |
 | --- | --- | --- | --- | --- |
-| v0.3.2 (current) | 0.2.15 (pinned), 0.2.9 | 0.2.1 (pinned), 0.0.9 | snapshot of v0.3.2 served by `list_skills` / `get_skill`; 38 MCP tools | 22 tests pass on both pairs (0.2.15 + 0.2.1 checked on 18 December 2026, 0.2.9 + 0.0.9 on release) |
-| v0.2.1 | 0.2.x | 0.0.x | served until 15 December 2026 (28 skills, replaced in 0.3.0) | superseded |
+| v0.3.2 (current) | 0.2.15 (pinned) | 0.2.1 (pinned) | snapshot of v0.3.2 served by `list_skills` / `get_skill`; 38 MCP tools | tests and CI run on 0.2.15 + 0.2.1 (checked 18-19 December 2026); the examples test is offline thanks to a fixed `cash_rate` |
+| v0.3.0 to v0.3.2 | 0.2.9 | 0.0.9 | same skills | original pins; not rerun on 18-19 December |
+| v0.2.1 | not recorded | not recorded | served until 15 December 2026 (28 skills, replaced in 0.3.0) | superseded |
+
+The website and its Airflow still run Tradewind 0.1.1 until the deployment of
+20 December 2026; the recommended Tradewind is 0.2.2 once published, not yet
+tested here.
 
 The pins above are the versions the tests and CI run against. Newer patch
 versions usually work; the tests are the check. Tradewind 0.1.x is not
