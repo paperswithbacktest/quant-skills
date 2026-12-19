@@ -31,15 +31,15 @@ From a checkout: `claude --plugin-dir /absolute/path/to/quant-skills`.
 **Codex CLI**
 
 ```sh
-codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.3.2
+codex plugin marketplace add paperswithbacktest/quant-skills --ref v0.3.3
 codex plugin add pwb-quant-skills@papers-with-backtest
 ```
 
 **Over MCP.** The plugin connects the PWB MCP server,
 `https://paperswithbacktest.com/api/mcp` (sign in with a PWB account; catalog
 search is free). The MCP serves the same skills through `list_skills`
-and `get_skill`, from the same release tag (the website snapshot is v0.3.2
-since 15 December 2026). Some clients cache the tool list of a connector:
+and `get_skill`, from a release snapshot: v0.3.2 since 15 December 2026;
+v0.3.3 once the website deployment planned for 20 December 2026 is done. Some clients cache the tool list of a connector:
 reconnect it if `list_skills` and `get_skill` are missing.
 
 **Python.** The examples run with:
@@ -56,12 +56,12 @@ one). The tests run offline on synthetic data.
 
 | quant-skills | paperswithbacktest (`pwb`) | Tradewind | PWB website and MCP | Status |
 | --- | --- | --- | --- | --- |
-| v0.3.2 (current) | 0.2.15 (pinned) | 0.2.1 (pinned) | snapshot of v0.3.2 served by `list_skills` / `get_skill`; 38 MCP tools | tests and CI run on 0.2.15 + 0.2.1 (checked 18-19 December 2026); the examples test is offline thanks to a fixed `cash_rate` |
-| v0.3.0 to v0.3.2 | 0.2.9 | 0.0.9 | same skills | original pins; not rerun on 18-19 December |
+| v0.3.3 (current) | 0.2.15 (pinned) | 0.2.1 (pinned) | v0.3.2 served by `list_skills` / `get_skill` until the deployment planned for 20 December 2026; 38 MCP tools | tests and CI run on 0.2.15 + 0.2.1 (checked 18-19 December 2026); the examples test is offline thanks to a fixed `cash_rate` |
+| v0.3.0 to v0.3.2 | 0.2.9 | 0.0.9 | same four skills | original pins; not rerun on 18-19 December |
 | v0.2.1 | not recorded | not recorded | served until 15 December 2026 (28 skills, replaced in 0.3.0) | superseded |
 
 The website and its Airflow still run Tradewind 0.1.1 until the deployment of
-20 December 2026; the recommended Tradewind is 0.2.2 once published, not yet
+20 December 2026; the recommended Tradewind is 0.2.2, not yet
 tested here.
 
 The pins above are the versions the tests and CI run against. Newer patch
