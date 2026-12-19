@@ -1,7 +1,7 @@
 # Examples
 
 One short example per skill. `tests/test_examples.py` runs each of them
-offline, on synthetic data, with paperswithbacktest 0.2.9 and Tradewind 0.0.9.
+offline, on synthetic data, with paperswithbacktest 0.2.15 and Tradewind 0.2.1.
 
 | File | Skill | What it does |
 | --- | --- | --- |

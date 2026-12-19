@@ -8,7 +8,7 @@ description: Use when asked to backtest a trading idea, strategy or academic pap
 ## Setup
 
 ```sh
-python -m venv .venv && .venv/bin/pip install "paperswithbacktest==0.2.9" "tradewind==0.0.9"
+python -m venv .venv && .venv/bin/pip install "paperswithbacktest==0.2.15" "tradewind==0.2.1"
 .venv/bin/python -m pwb.docs backtesting   # the harness manual
 ```
 

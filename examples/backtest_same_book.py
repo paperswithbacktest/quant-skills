@@ -1,7 +1,7 @@
 """pwb-backtest example: a point-in-time momentum book, gross and net on one book.
 
 Every number printed comes from this script run alone (paperswithbacktest
-0.2.9, Tradewind 0.0.9, a PWB data key in ``PWB_API_KEY``):
+0.2.15, Tradewind 0.2.1, a PWB data key in ``PWB_API_KEY``):
 
     python examples/backtest_same_book.py
 """

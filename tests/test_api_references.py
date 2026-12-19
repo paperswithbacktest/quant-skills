@@ -1,7 +1,7 @@
 """Every API a skill cites must exist in the pinned packages or the PWB MCP.
 
-Python names are resolved against the installed paperswithbacktest 0.2.9 and
-Tradewind 0.0.9; MCP tool names against the list read from the live server
+Python names are resolved against the installed paperswithbacktest 0.2.15 and
+Tradewind 0.2.1; MCP tool names against the list read from the live server
 (https://paperswithbacktest.com/api/mcp) on 2026-12-11.
 """
 import importlib

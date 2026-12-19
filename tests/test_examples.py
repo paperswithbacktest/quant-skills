@@ -1,7 +1,7 @@
 """Run the four skill examples offline, on synthetic data.
 
 The PWB loader is replaced by a synthetic panel; everything else is the
-installed paperswithbacktest 0.2.9 / Tradewind 0.0.9 code path. CI sets
+installed paperswithbacktest 0.2.15 / Tradewind 0.2.1 code path. CI sets
 QS_REQUIRE_PWB=1 so that a missing package fails instead of skipping.
 """
 import importlib.util
@@ -62,9 +62,12 @@ class BacktestExampleTest(unittest.TestCase):
         original = pwb_ds.get_pricing
         pwb_ds.get_pricing = lambda symbol_list, **kw: panel[list(symbol_list)]
         try:
-            # Offline only: a flat fee stands in for the measured spreads.
+            # Offline only: a flat fee stands in for the measured spreads, and a
+            # fixed cash_rate stands in for the short rate. Without it,
+            # paperswithbacktest 0.2.15 loads All-Daily-Rates and needs a data key.
             strategy = ex.main(symbols, "2018-01-01", {"top": 3},
-                               broker_kwargs={"commission": 0.001})
+                               broker_kwargs={"commission": 0.001},
+                               cash_rate=0.02)
         finally:
             pwb_ds.get_pricing = original
         out = ex.report(strategy)

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Pins and CI move to `paperswithbacktest` 0.2.15 and Tradewind 0.2.1 (the
+  22 tests pass, none skipped; the examples test is offline thanks to a fixed
+  `cash_rate`, other checks that load data need a data key); `pwb-backtest` install line updated.
+- README: compatibility matrix and the state of directory listings.
+
 ## 0.3.2
 
 ### Changed
